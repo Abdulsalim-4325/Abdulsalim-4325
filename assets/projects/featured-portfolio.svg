@@ -1,68 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Featured: Obsidian &amp; Wine Glassmorphic Portfolio Platform">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Personal Portfolio Website Showcase Frame">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050507"/>
-      <stop offset="55%" stop-color="#12070B"/>
-      <stop offset="100%" stop-color="#290711"/>
+      <stop offset="55%" stop-color="#11060A"/>
+      <stop offset="100%" stop-color="#290611"/>
     </linearGradient>
     <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
-      <stop offset="50%" stop-color="#19080E" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#6B0C1E" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="45%" stop-color="#15070B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#5C0A18" stop-opacity="0.34"/>
     </linearGradient>
     <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#FF4D6D" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#FF4D6D" stop-opacity="0.52"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
-    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
     <style>
       .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
       .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-      .flow { stroke-dasharray: 8 14; animation: dash 2.4s linear infinite; }
-      @keyframes dash { to { stroke-dashoffset: -44; } }
     </style>
   </defs>
-  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
-  <circle cx="940" cy="120" r="120" fill="#9E112B" opacity="0.28" filter="url(#orb)"/>
-  <rect x="14" y="14" width="1172" height="232" rx="16" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.2"/>
-  <line x1="34" y1="15" x2="1166" y2="15" stroke="#FFFFFF" stroke-opacity="0.22"/>
 
-  <!-- Left Showcase Text -->
-  <rect x="44" y="42" width="154" height="24" rx="12" fill="#3A0815" stroke="#FF4D6D" stroke-opacity="0.55"/>
-  <text x="121" y="58" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FF8FA3" letter-spacing="1.4">FEATURED PLATFORM</text>
+  <rect width="1200" height="480" rx="22" fill="url(#bg)"/>
+  <circle cx="240" cy="140" r="140" fill="#8B0D24" opacity="0.28" filter="url(#orb)"/>
+  <circle cx="960" cy="340" r="150" fill="#C41E3A" opacity="0.24" filter="url(#orb)"/>
 
-  <text x="44" y="102" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">Engineering Portfolio &amp; Telemetry Hub</text>
-  <text x="44" y="132" class="sans" font-size="14" fill="#CEC6CA">Interactive obsidian-and-wine glassmorphic web experience paired with live GitHub,</text>
-  <text x="44" y="152" class="sans" font-size="14" fill="#CEC6CA">LeetCode, and GeeksforGeeks SVG telemetry pipelines via automated CI workflows.</text>
+  <!-- Spacious Outer Glass Showcase Frame -->
+  <rect x="16" y="16" width="1168" height="448" rx="20" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.2"/>
+  <line x1="38" y1="17" x2="1162" y2="17" stroke="#FFFFFF" stroke-opacity="0.24"/>
 
-  <g transform="translate(44, 178)">
-    <rect width="116" height="30" rx="8" fill="#14080C" stroke="#C41E3A" stroke-opacity="0.45"/>
-    <text x="58" y="19" text-anchor="middle" class="mono" font-size="10.5" fill="#F2E6E9">GLASSMORPHISM</text>
-    <rect x="128" y="0" width="116" height="30" rx="8" fill="#14080C" stroke="#C41E3A" stroke-opacity="0.45"/>
-    <text x="186" y="19" text-anchor="middle" class="mono" font-size="10.5" fill="#F2E6E9">SVG TELEMETRY</text>
-    <rect x="256" y="0" width="132" height="30" rx="8" fill="#14080C" stroke="#C41E3A" stroke-opacity="0.45"/>
-    <text x="322" y="19" text-anchor="middle" class="mono" font-size="10.5" fill="#F2E6E9">GITHUB ACTIONS</text>
-  </g>
+  <!-- Browser Window Frame with Generous Space for Portfolio Website Pic -->
+  <rect x="44" y="40" width="1112" height="400" rx="16" fill="#070406" fill-opacity="0.90" stroke="url(#rim)" stroke-width="1.1"/>
+  <circle cx="70" cy="60" r="5" fill="#FF4D6D"/>
+  <circle cx="88" cy="60" r="5" fill="#9E112B"/>
+  <circle cx="106" cy="60" r="5" fill="#4A0815"/>
+  <rect x="340" y="48" width="520" height="24" rx="12" fill="#14070B" stroke="#C41E3A" stroke-opacity="0.35"/>
+  <text x="600" y="64" text-anchor="middle" class="mono" font-size="11" fill="#D5C7CC">FEATURED SHOWCASE // PERSONAL PORTFOLIO WEBSITE</text>
+  <line x1="44" y1="82" x2="1156" y2="82" stroke="#FFFFFF" stroke-opacity="0.09"/>
 
-  <!-- Right Mini Glass Browser Mockup -->
-  <g transform="translate(730, 36)">
-    <rect width="420" height="188" rx="14" fill="#0B0609" fill-opacity="0.88" stroke="url(#rim)" stroke-width="1"/>
-    <circle cx="20" cy="18" r="4" fill="#FF4D6D"/>
-    <circle cx="34" cy="18" r="4" fill="#8B0D24"/>
-    <circle cx="48" cy="18" r="4" fill="#4A0815"/>
-    <rect x="76" y="10" width="240" height="16" rx="8" fill="#180A0F" stroke="#C41E3A" stroke-opacity="0.3"/>
-    <text x="196" y="21" text-anchor="middle" class="mono" font-size="8.5" fill="#B89DA4">abdulsalim.dev // obsidian-glass</text>
-    <line x1="0" y1="34" x2="420" y2="34" stroke="#FFFFFF" stroke-opacity="0.08"/>
-
-    <!-- Mini Portrait & Role Transition Wireframe -->
-    <rect x="20" y="50" width="84" height="114" rx="10" fill="#1B080E" stroke="#FF4D6D" stroke-opacity="0.5"/>
-    <circle cx="62" cy="86" r="18" fill="none" stroke="#FF4D6D" stroke-width="1.5"/>
-    <path d="M36,144 C40,122 50,114 62,114 C74,114 84,122 88,144" fill="none" stroke="#F4DDE2" stroke-width="1.4"/>
-
-    <rect x="120" y="50" width="170" height="16" rx="4" fill="#F4ECEF" fill-opacity="0.9"/>
-    <rect x="120" y="74" width="136" height="12" rx="4" fill="#FF4D6D" fill-opacity="0.7"/>
-    <rect x="120" y="98" width="276" height="66" rx="10" fill="#16080C" stroke="#C41E3A" stroke-opacity="0.4"/>
-    <path class="flow" d="M136,142 Q190,110 246,134 T378,120" fill="none" stroke="#FF4D6D" stroke-width="2"/>
-  </g>
+  <!-- Clean Generous Centerpiece -->
+  <rect x="76" y="106" width="1048" height="304" rx="14" fill="#0D0609" stroke="#C41E3A" stroke-opacity="0.32" stroke-dasharray="6 6"/>
+  <rect x="478" y="168" width="244" height="28" rx="14" fill="#3A0815" stroke="#FF4D6D" stroke-opacity="0.55"/>
+  <text x="600" y="186" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FF8FA3" letter-spacing="1.5">PORTFOLIO WEBSITE PREVIEW</text>
+  <text x="600" y="242" text-anchor="middle" class="sans" font-size="34" font-weight="800" fill="#FFFFFF">Abdul Salim — Engineering Portfolio</text>
+  <text x="600" y="276" text-anchor="middle" class="sans" font-size="16" fill="#C9BCC1">Obsidian &amp; Wine-Red Glassmorphism · Interactive Systems Showcase · Live Telemetry</text>
+  <text x="600" y="346" text-anchor="middle" class="mono" font-size="12" fill="#FF6B85" letter-spacing="1.2">SWAP WITH REPLACE_WITH_YOUR_PORTFOLIO_SCREENSHOT_URL FOR LIVE SCREENSHOT</text>
 </svg>

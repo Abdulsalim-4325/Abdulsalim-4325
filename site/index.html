@@ -10,13 +10,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Wine-Red & Obsidian Mesh + Interactive Canvas -->
   <canvas id="neural-canvas" aria-hidden="true"></canvas>
   <div class="ambient-orb orb-1" aria-hidden="true"></div>
   <div class="ambient-orb orb-2" aria-hidden="true"></div>
   <div class="ambient-orb orb-3" aria-hidden="true"></div>
 
-  <!-- Floating Glass Navbar -->
   <header class="glass-nav">
     <div class="nav-inner">
       <a href="#top" class="brand">
@@ -26,7 +24,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#manifesto">Manifesto</a>
         <a href="#stack">Stack</a>
-        <a href="#systems">Systems</a>
+        <a href="#systems">Work</a>
         <a href="#telemetry">Telemetry</a>
         <a href="#research">Research</a>
       </nav>
@@ -37,64 +35,32 @@
   </header>
 
   <main id="top" class="container">
-    <!-- HERO SECTION: PORTRAIT DRAWN IN TRANSITION ON LEFT + NAME & ROLES IN TRANSITION ON LEFT -->
+    <!-- HERO: BIG WHITE-PIXEL PAPER-SKETCH PORTRAIT ON LEFT + NAME & CYCLING ROLES -->
     <section class="hero glass-panel spotlight">
-      <div class="hero-left-cluster">
-        <!-- Pixel-Art Bloom Portrait in Transition (First on the Left) -->
-        <div class="portrait-frame" id="portrait-frame" aria-label="Pixel-Art Bloom Face Portrait" title="Click to replay pixel bloom">
-          <canvas id="portrait-bloom-canvas" width="220" height="300"></canvas>
-          <div class="portrait-scan"></div>
-          <div class="portrait-tag mono">
-            <span class="live-dot"></span> PIXEL BLOOM // 4325
-          </div>
-        </div>
-
-        <!-- Name and Job Roles in Transition on the Left -->
-        <div class="hero-identity">
-          <div class="status-pill mono">
-            <span class="live-dot"></span> SYSTEMS ONLINE · BACKEND &amp; SECURITY
-          </div>
-          <h1 class="hero-name reveal-name">ABDUL SALIM</h1>
-          <div class="role-track glass-inset">
-            <span class="role-bar"></span>
-            <span id="role-display" class="mono role-text">Distributed Systems Architect</span>
-          </div>
-          <p class="hero-summary">
-            Engineering deterministic failure recovery, low-latency async pipelines, and zero-trust privacy architectures.
-          </p>
-          <div class="hero-actions">
-            <a href="#systems" class="btn-primary">Explore Systems</a>
-            <a href="https://github.com/AbdulSalim-4325" target="_blank" rel="noreferrer" class="btn-glass">GitHub Profile ↗</a>
-          </div>
+      <div class="portrait-frame" id="portrait-frame" aria-label="White-Pixel Sketch Portrait Transition" title="Click to replay white-pixel drawing">
+        <canvas id="portrait-bloom-canvas" width="320" height="380"></canvas>
+        <div class="portrait-tag mono">
+          <span class="live-dot"></span> ABDULSALIM · 4325
         </div>
       </div>
 
-      <!-- Right Telemetry HUD -->
-      <aside class="hero-hud glass-inset">
-        <div class="hud-head mono">
-          <span>SYSTEM TELEMETRY</span>
-          <span class="wine-text">LIVE</span>
+      <div class="hero-identity">
+        <div class="status-pill mono">
+          <span class="live-dot"></span> BACKEND · DISTRIBUTED SYSTEMS · SECURITY
         </div>
-        <div class="hud-metric-grid">
-          <div class="hud-stat">
-            <span class="hud-label mono">FAULT MODEL</span>
-            <strong class="mono">IDEMPOTENT</strong>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label mono">PROTOCOLS</span>
-            <strong class="mono wine-text">STIX · FHIR · MCP</strong>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label mono">CONCURRENCY</span>
-            <strong class="mono">ASYNCIO · REDIS</strong>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label mono">SECURITY</span>
-            <strong class="mono">HMAC · SSRF · PII</strong>
-          </div>
+        <h1 class="hero-name reveal-name">ABDUL SALIM</h1>
+        <div class="role-track glass-inset">
+          <span class="role-bar"></span>
+          <span id="role-display" class="mono role-text">Distributed Systems Architect</span>
         </div>
-        <div class="hud-tip mono">Tip: Press <kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd> to launch the architectural command palette.</div>
-      </aside>
+        <p class="hero-summary">
+          Building backend systems engineered for deterministic failure recovery, low-latency asynchronous pipelines, and privacy-preserving architecture.
+        </p>
+        <div class="hero-actions">
+          <a href="#systems" class="btn-primary">Selected Work</a>
+          <a href="https://github.com/AbdulSalim-4325" target="_blank" rel="noreferrer" class="btn-glass">GitHub Profile ↗</a>
+        </div>
+      </div>
     </section>
 
     <!-- 01 // MANIFESTO -->
@@ -122,7 +88,7 @@
       </div>
     </section>
 
-    <!-- 02 // ENGINEERING STACK -->
+    <!-- 02 // STACK -->
     <section id="stack" class="section">
       <div class="section-head">
         <span class="mono section-kicker">02 // STACK MATRIX</span>
@@ -150,13 +116,31 @@
       </div>
     </section>
 
-    <!-- 03 // SELECTED SYSTEMS -->
+    <!-- 03 // SELECTED WORK -->
     <section id="systems" class="section">
       <div class="section-head">
-        <span class="mono section-kicker">03 // SELECTED SYSTEMS</span>
-        <h2>Production &amp; Research Architectures</h2>
+        <span class="mono section-kicker">03 // SELECTED WORK</span>
+        <h2>Featured Portfolio &amp; Projects</h2>
       </div>
-      <div id="projects-grid" class="grid-2"></div>
+
+      <!-- Spacious Featured Portfolio Website Display -->
+      <article class="glass-panel featured-showcase spotlight">
+        <div class="featured-frame">
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/projects/featured-portfolio.svg" alt="Personal Portfolio Website Showcase" />
+        </div>
+        <div class="featured-meta">
+          <div>
+            <h3>Personal Portfolio Website</h3>
+            <p>A dedicated obsidian-and-wine glassmorphic engineering portfolio showcasing projects, technical work, and research.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL" class="btn-primary">Source Code ↗</a>
+            <a href="REPLACE_WITH_YOUR_LIVE_PORTFOLIO_URL" class="btn-glass">Live Website ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div id="projects-grid" class="grid-2" style="margin-top: 24px;"></div>
     </section>
 
     <!-- 04 // TELEMETRY -->
@@ -166,17 +150,17 @@
         <h2>Activity &amp; Problem Solving</h2>
       </div>
       <div class="glass-panel telemetry-wrap">
-        <img src="https://github-readme-activity-graph.vercel.app/graph?username=AbdulSalim-4325&bg_color=070609&color=EDE6E9&line=C41E3A&point=FF4D6D&area=true&hide_border=true&custom_title=CONTRIBUTION%20PULSE" alt="GitHub Contribution Activity Graph" class="telemetry-full" />
+        <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/activity-pulse.svg" alt="GitHub Contribution Pulse" class="telemetry-full" />
         <div class="telemetry-grid">
-          <img src="https://github-readme-stats.vercel.app/api?username=AbdulSalim-4325&show_icons=true&include_all_commits=true&bg_color=070609&title_color=FF4D6D&text_color=EAE2E6&icon_color=C41E3A&hide_border=true" alt="GitHub Statistics" />
-          <img src="https://streak-stats.demolab.com?user=AbdulSalim-4325&background=070609&hide_border=true&ring=C41E3A&fire=FF4D6D&currStreakLabel=FF4D6D&sideLabels=EAE2E6&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9E8F95" alt="GitHub Streak" />
-          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AbdulSalim-4325&layout=compact&langs_count=8&bg_color=070609&title_color=FF4D6D&text_color=EAE2E6&hide_border=true" alt="Top Languages" />
-          <img src="https://leetcard.jacoblin.cool/Abdul_salim_4325?theme=dark&font=JetBrains%20Mono&ext=activity" alt="LeetCode Stats" />
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/github-stats.svg" alt="GitHub Metrics" />
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/top-langs.svg" alt="Language Distribution" />
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/leetcode-card.svg" alt="LeetCode Telemetry" />
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/gfg-card.svg" alt="GeeksforGeeks Telemetry" />
         </div>
       </div>
     </section>
 
-    <!-- 05 // APPLIED RESEARCH -->
+    <!-- 05 // RESEARCH -->
     <section id="research" class="section">
       <div class="section-head">
         <span class="mono section-kicker">05 // APPLIED RESEARCH</span>
@@ -187,8 +171,8 @@
         <h3>Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks</h3>
         <p>Benchmarks Microsoft Presidio NER latency, throughput saturation, and end-to-end redaction overhead across distributed HL7 FHIR healthcare data pipelines prior to immutable ledger commitment.</p>
         <div class="hero-actions">
-          <a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL" class="btn-primary">Read Manuscript ↗</a>
-          <a href="REPLACE_WITH_YOUR_RESEARCH_REPOSITORY_URL" class="btn-glass">Research Repo ↗</a>
+          <a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL" class="btn-primary">Read Paper ↗</a>
+          <a href="REPLACE_WITH_YOUR_RESEARCH_REPOSITORY_URL" class="btn-glass">Research Repository ↗</a>
         </div>
       </div>
     </section>
@@ -198,14 +182,13 @@
     ENGINEER WITH INTENT · MEASURE THE RESULTS · ABDULSALIM-4325
   </footer>
 
-  <!-- Interactive Architecture Inspector Modal -->
+  <!-- Project Inspector Modal -->
   <div id="arch-modal" class="modal-backdrop" hidden>
     <div class="modal-card glass-panel">
       <button id="modal-close" class="modal-close mono" type="button">ESC ✕</button>
       <span id="modal-tag" class="mono wine-text"></span>
       <h3 id="modal-title"></h3>
       <p id="modal-desc"></p>
-      <div id="modal-flow" class="modal-flow mono"></div>
       <div id="modal-stack" class="chip-wrap"></div>
       <div class="hero-actions" style="margin-top: 1.25rem;">
         <a id="modal-link" href="#" target="_blank" rel="noreferrer" class="btn-primary">Open Repository ↗</a>
@@ -213,10 +196,10 @@
     </div>
   </div>
 
-  <!-- Futuristic Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
   <div id="cmd-modal" class="modal-backdrop" hidden>
     <div class="modal-card glass-panel cmd-box">
-      <input id="cmd-input" class="cmd-input mono" type="text" placeholder="Jump to section or inspect system (e.g. valar, fhir, webhook)..." autocomplete="off" />
+      <input id="cmd-input" class="cmd-input mono" type="text" placeholder="Jump to section or project (e.g. valar, fhir, webhook)..." autocomplete="off" />
       <ul id="cmd-list" class="cmd-list mono"></ul>
     </div>
   </div>

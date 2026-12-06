@@ -8,19 +8,17 @@ const ROLES = [
 const PROJECTS = [
   {
     id: "threat-intel",
-    category: "SECURITY PIPELINE",
+    category: "SECURITY · STIX 2.1",
     title: "Automated Threat Intelligence Aggregator & STIX 2.1 Engine",
-    desc: "Aggregates multi-source threat feeds, deduplicates indicators of compromise, and normalizes records into STIX 2.1 format over async PostgreSQL.",
-    flow: "OSINT Feeds -> Async Deduplicator -> STIX 2.1 Normalizer -> PostgreSQL + Alembic",
+    desc: "Aggregates threat data and normalizes records into STIX 2.1 format using Python, FastAPI, PostgreSQL, Async SQLAlchemy, Alembic, and Docker Compose.",
     stack: ["Python", "FastAPI", "Async SQLAlchemy", "PostgreSQL", "Docker Compose"],
     url: "REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL"
   },
   {
     id: "fhir-deid",
-    category: "PRIVACY INFRASTRUCTURE",
-    title: "Asynchronous FHIR De-Identification Pipeline",
-    desc: "Privacy-preserving healthcare data processor executing off-chain PII redaction with Microsoft Presidio across distributed HL7 FHIR workflows.",
-    flow: "HL7 FHIR Bundle -> Presidio NER Worker -> Token Masking -> Zero-PII Ledger Hash",
+    category: "PRIVACY · HL7 FHIR",
+    title: "Asynchronous FHIR De-Identification",
+    desc: "Privacy-aware healthcare data processing and empirical latency evaluations of off-chain PII redaction using Microsoft Presidio in distributed FHIR frameworks.",
     stack: ["Python", "Microsoft Presidio", "HL7 FHIR", "Async Workers"],
     url: "REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL"
   },
@@ -28,66 +26,63 @@ const PROJECTS = [
     id: "valar",
     category: "AUTONOMOUS AGENTS",
     title: "V.A.L.A.R. Autonomous Agent Core",
-    desc: "Personal AI command center integrating AWS Bedrock runtime, Model Context Protocol (MCP) tool orchestration, and a FastAPI control plane.",
-    flow: "Intent Router -> AWS Bedrock Runtime -> MCP Tool Servers -> FastAPI Core",
+    desc: "Personal AI command center and autonomous agent core integrating AWS Bedrock runtime, Model Context Protocol (MCP), and a FastAPI backend.",
     stack: ["AWS Bedrock", "MCP", "FastAPI", "Python"],
     url: "https://github.com/AbdulSalim-4325/VALAR"
   },
   {
     id: "feature-flags",
-    category: "CONTROL PLANE",
+    category: "LOW-LATENCY CONTROL",
     title: "Distributed Feature Flag Evaluation API",
-    desc: "High-throughput feature flag evaluation engine built for low-latency configuration rollouts, deterministic cohort hashing, and dynamic rule evaluation.",
-    flow: "Edge Request -> Consistent Hash Eval -> Redis Rule Cache -> Audit Log",
+    desc: "High-performance distributed feature flag evaluation platform designed for low-latency configuration rollouts and dynamic rule management.",
     stack: ["FastAPI", "Redis", "PostgreSQL", "Consistent Hashing"],
     url: "REPLACE_WITH_FEATURE_FLAG_REPOSITORY_URL"
   },
   {
     id: "webhook-engine",
     category: "ZERO-TRUST DISPATCH",
-    title: "Resilient Webhook Delivery & Event Dispatch Engine",
-    desc: "Fault-tolerant delivery engine enforcing idempotency keys, HMAC-SHA256 payload signatures, SSRF egress protection, and jittered exponential backoff.",
-    flow: "Idempotency Check -> SSRF Egress Guard -> HMAC-SHA256 Sign -> Exponential Backoff",
-    stack: ["Python", "HMAC-SHA256", "SSRF Guard", "Retry FSM"],
+    title: "Resilient Webhook Engine",
+    desc: "Resilient delivery and event dispatch engine incorporating idempotency keys, HMAC-SHA256 signature verification, SSRF protection, and exponential backoff retries.",
+    stack: ["Python", "HMAC-SHA256", "SSRF Guard", "Backoff Retry"],
     url: "REPLACE_WITH_WEBHOOK_REPOSITORY_URL"
   },
   {
     id: "b2b-analytics",
     category: "MULTI-TENANT DATA",
     title: "B2B Feedback Analytics API",
-    desc: "Asynchronous analytics backend pairing FastAPI non-blocking database sessions with Redis rollup caching and Celery distributed workers.",
-    flow: "Tenant Ingestion -> Async PG Session -> Celery Rollup -> Redis Cache",
+    desc: "Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions, Redis caching, and Celery background workers.",
     stack: ["FastAPI", "Async PG", "Redis", "Celery"],
     url: "REPLACE_WITH_B2B_ANALYTICS_REPOSITORY_URL"
   }
 ];
 
-// 0. Pixel-by-Pixel Bloom Portrait Canvas
-(function initPortraitBloom() {
+// 0. White-Pixel Paper-Sketch -> Full Portrait Transition Canvas
+(function initWhitePixelPortrait() {
   const pCanvas = document.getElementById("portrait-bloom-canvas");
   const frame = document.getElementById("portrait-frame");
   if (!pCanvas || !frame) return;
   const pCtx = pCanvas.getContext("2d");
   const W = pCanvas.width;
   const H = pCanvas.height;
-  const COLS = 28;
-  const ROWS = 38;
+  const COLS = 44;
+  const ROWS = 52;
   const PW = W / COLS;
   const PH = H / ROWS;
 
   const img = new Image();
   img.src = "portrait.jpg";
-  let pixels = [];
-  let cropCanvas = document.createElement("canvas");
+  let sketchPixels = [];
+  const cropCanvas = document.createElement("canvas");
   cropCanvas.width = W;
   cropCanvas.height = H;
   let startTime = 0;
 
   img.onload = () => {
-    const sx = img.width * 0.21;
-    const sy = img.height * 0.31;
-    const sh = img.height * 0.65;
-    const sw = Math.min(img.width - sx, sh * (W / H));
+    const sy = img.height * 0.02;
+    const sh = img.height - sy;
+    const sw = Math.min(img.width, sh * (W / H));
+    const sx = Math.max(0, (img.width - sw) / 2);
+
     const cCtx = cropCanvas.getContext("2d");
     cCtx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
 
@@ -98,68 +93,77 @@ const PROJECTS = [
     sCtx.drawImage(cropCanvas, 0, 0, COLS, ROWS);
     const data = sCtx.getImageData(0, 0, COLS, ROWS).data;
 
-    const cx = COLS * 0.5;
-    const cy = ROWS * 0.42;
-    const maxD = Math.hypot(cx, ROWS - cy);
-    pixels = [];
+    const lum = Array.from({ length: ROWS }, (_, r) =>
+      Array.from({ length: COLS }, (_, c) => {
+        const i = (r * COLS + c) * 4;
+        return (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+      })
+    );
+
+    sketchPixels = [];
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
-        const i = (r * COLS + c) * 4;
-        const d = Math.hypot(c - cx, (r - cy) * 0.85) / maxD;
-        const petal = 0.07 * Math.sin(Math.atan2(r - cy, c - cx) * 5 + d * 4);
-        pixels.push({
-          x: c * PW,
-          y: r * PH,
-          rgb: `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`,
-          delay: Math.max(0, d * 1800 + petal * 1000)
+        const l = lum[r][c];
+        const gx = (lum[r][Math.min(COLS - 1, c + 1)] - lum[r][Math.max(0, c - 1)]) * 0.5;
+        const gy = (lum[Math.min(ROWS - 1, r + 1)][c] - lum[Math.max(0, r - 1)][c]) * 0.5;
+        const edge = Math.hypot(gx, gy);
+        if (l < 0.055 && edge < 0.045) continue;
+
+        const alpha = Math.min(1, Math.max(0.24, edge * 2.4 + l * 0.72));
+        const contourBias = edge > 0.08 ? 0 : 1200;
+        const delay = (r / ROWS) * 1600 + (c / COLS) * 450 + contourBias;
+        sketchPixels.push({
+          x: c * PW + 0.4,
+          y: r * PH + 0.4,
+          w: Math.max(1.5, PW - 0.8),
+          h: Math.max(1.5, PH - 0.8),
+          alpha,
+          delay
         });
       }
     }
     startTime = performance.now();
-    requestAnimationFrame(drawBloom);
+    requestAnimationFrame(drawFrame);
   };
 
-  function drawBloom(now) {
-    const elapsed = (now - startTime) % 9500;
-    pCtx.fillStyle = "#080406";
+  function drawFrame(now) {
+    const elapsed = (now - startTime) % 10500;
+    pCtx.fillStyle = "#040406";
     pCtx.fillRect(0, 0, W, H);
 
-    for (const p of pixels) {
-      const t = elapsed - p.delay;
-      if (t <= 0) continue;
-      const prog = Math.min(1, t / 420);
-      const ease = 1 - Math.pow(1 - prog, 3);
-      const scale = prog < 0.7 ? ease * 1.15 : 1.15 - (prog - 0.7) * 0.5;
+    // Subtle wine-red rim glow behind subject
+    const rim = pCtx.createRadialGradient(W * 0.5, H * 0.42, W * 0.08, W * 0.5, H * 0.44, H * 0.58);
+    rim.addColorStop(0, "rgba(196, 30, 58, 0.34)");
+    rim.addColorStop(0.65, "rgba(92, 10, 24, 0.14)");
+    rim.addColorStop(1, "rgba(4, 4, 6, 0)");
+    pCtx.fillStyle = rim;
+    pCtx.fillRect(0, 0, W, H);
 
-      pCtx.save();
-      pCtx.translate(p.x + PW / 2, p.y + PH / 2);
-      pCtx.scale(scale, scale);
-      if (prog < 0.45) {
-        pCtx.fillStyle = `rgba(255, 77, 109, ${0.85 * prog * 2})`;
-      } else {
-        pCtx.fillStyle = p.rgb;
-      }
-      pCtx.fillRect(-PW / 2, -PH / 2, PW + 0.5, PH + 0.5);
-      pCtx.restore();
+    // Phase 2: Full high-res portrait fade-in over white sketch
+    let portraitAlpha = 0;
+    if (elapsed > 3500 && elapsed < 9600) {
+      portraitAlpha = elapsed < 5200 ? (elapsed - 3500) / 1700 : elapsed > 8600 ? (9600 - elapsed) / 1000 : 1;
     }
 
-    if (elapsed > 2500 && elapsed < 8200) {
-      const alpha = elapsed < 3600 ? (elapsed - 2500) / 1100 : elapsed > 7200 ? (8200 - elapsed) / 1000 : 1;
+    if (portraitAlpha > 0) {
       pCtx.save();
-      pCtx.globalAlpha = Math.max(0, Math.min(0.95, alpha));
+      pCtx.globalAlpha = Math.max(0, Math.min(0.98, portraitAlpha));
       pCtx.drawImage(cropCanvas, 0, 0, W, H);
       pCtx.restore();
     }
 
-    // Obsidian & Wine Vignette
-    const grad = pCtx.createRadialGradient(W * 0.5, H * 0.44, W * 0.25, W * 0.5, H * 0.46, H * 0.65);
-    grad.addColorStop(0, "rgba(0,0,0,0)");
-    grad.addColorStop(0.75, "rgba(38,6,14,0.45)");
-    grad.addColorStop(1, "rgba(6,4,6,0.92)");
-    pCtx.fillStyle = grad;
-    pCtx.fillRect(0, 0, W, H);
+    // Phase 1: Crisp white pixels drawing pixel by pixel like ink on paper
+    const sketchFade = elapsed > 4600 ? Math.max(0.06, 1 - (elapsed - 4600) / 1400) : 1;
+    const cycleOut = elapsed > 9300 ? Math.max(0, 1 - (elapsed - 9300) / 800) : 1;
+    for (const p of sketchPixels) {
+      const t = elapsed - p.delay;
+      if (t <= 0) continue;
+      const pop = Math.min(1, t / 180);
+      pCtx.fillStyle = `rgba(255, 255, 255, ${p.alpha * pop * sketchFade * cycleOut})`;
+      pCtx.fillRect(p.x, p.y, p.w, p.h);
+    }
 
-    requestAnimationFrame(drawBloom);
+    requestAnimationFrame(drawFrame);
   }
 
   frame.addEventListener("click", () => {
@@ -186,14 +190,11 @@ PROJECTS.forEach((p) => {
   card.className = "glass-card spotlight project-card";
   card.innerHTML = `
     <div>
-      <div class="project-meta mono"><span>${p.category}</span><span>INSPECT ↗</span></div>
+      <div class="project-meta mono"><span>${p.category}</span><span>VIEW ↗</span></div>
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
     </div>
-    <div>
-      <div class="project-flow mono">${p.flow}</div>
-      <div class="chip-wrap">${p.stack.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
-    </div>
+    <div class="chip-wrap">${p.stack.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
   `;
   card.addEventListener("click", () => openProjectModal(p));
   grid.appendChild(card);
@@ -208,13 +209,12 @@ document.querySelectorAll(".spotlight").forEach((el) => {
   });
 });
 
-// 4. Architecture Inspector Modal
+// 4. Project Modal
 const archModal = document.getElementById("arch-modal");
 function openProjectModal(p) {
   document.getElementById("modal-tag").textContent = p.category;
   document.getElementById("modal-title").textContent = p.title;
   document.getElementById("modal-desc").textContent = p.desc;
-  document.getElementById("modal-flow").textContent = `PIPELINE: ${p.flow}`;
   document.getElementById("modal-stack").innerHTML = p.stack.map((s) => `<span class="chip">${s}</span>`).join("");
   document.getElementById("modal-link").href = p.url;
   archModal.hidden = false;
@@ -230,9 +230,10 @@ const cmdList = document.getElementById("cmd-list");
 const COMMANDS = [
   { label: "Section: Engineering Manifesto", action: () => location.hash = "#manifesto", tag: "NAV" },
   { label: "Section: Tech Stack Matrix", action: () => location.hash = "#stack", tag: "NAV" },
+  { label: "Section: Selected Work", action: () => location.hash = "#systems", tag: "NAV" },
   { label: "Section: Live Engineering Telemetry", action: () => location.hash = "#telemetry", tag: "NAV" },
   { label: "Section: Applied Research", action: () => location.hash = "#research", tag: "NAV" },
-  ...PROJECTS.map((p) => ({ label: `Inspect: ${p.title}`, action: () => openProjectModal(p), tag: "SYSTEM" }))
+  ...PROJECTS.map((p) => ({ label: `Project: ${p.title}`, action: () => openProjectModal(p), tag: "WORK" }))
 ];
 
 function renderCommands(filter = "") {

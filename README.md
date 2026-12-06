@@ -4,8 +4,8 @@
 
 <div align="center">
 
-<!-- HERO HUD: ANIMATED PORTRAIT DRAW TRANSITION + ROLE TRANSITION (LEFT) -->
-<img src="./assets/hero-hud.svg" width="100%" alt="Abdul Salim — Backend & Distributed Systems Engineering Portfolio HUD"/>
+<!-- HERO: LARGE LEFT WHITE-PIXEL SKETCH PORTRAIT + NAME & CYCLING ROLES -->
+<img src="./assets/hero-hud.svg" width="100%" alt="Abdul Salim — Backend & Distributed Systems Engineering Portfolio"/>
 
 <br/>
 
@@ -32,7 +32,7 @@
 &nbsp; · &nbsp;
 <a href="#engineering-stack">STACK</a>
 &nbsp; · &nbsp;
-<a href="#selected-systems">SYSTEMS</a>
+<a href="#selected-work">WORK</a>
 &nbsp; · &nbsp;
 <a href="#engineering-telemetry">TELEMETRY</a>
 &nbsp; · &nbsp;
@@ -53,12 +53,12 @@
 
 <br/>
 
-> Computer Science Engineering student specializing in **backend infrastructure, distributed state, and security-conscious software architecture** — designing systems that remain deterministic, observable, and privacy-preserving even under partial failure.
+> Computer Science Engineering student focused on **backend engineering, distributed systems, and security-conscious software architecture** — building systems that remain deterministic, observable, and privacy-preserving under real-world failure conditions.
 
 ---
 
 <a id="engineering-stack"></a>
-<img src="./assets/sec-stack.svg" width="100%" alt="02 // Engineering Stack Matrix"/>
+<img src="./assets/sec-stack.svg" width="100%" alt="02 // Engineering Stack"/>
 
 <br/>
 
@@ -68,29 +68,33 @@
 
 ---
 
-<a id="selected-systems"></a>
-<img src="./assets/sec-work.svg" width="100%" alt="03 // Selected Systems and Architectures"/>
+<a id="selected-work"></a>
+<img src="./assets/sec-work.svg" width="100%" alt="03 // Selected Work"/>
 
 <br/>
 
-<!-- FEATURED SHOWCASE -->
+<!-- FEATURED SHOWCASE: SPACIOUS FULL-WIDTH PORTFOLIO WEBSITE DISPLAY -->
+<!-- Replace ./assets/projects/featured-portfolio.svg with REPLACE_WITH_YOUR_PORTFOLIO_SCREENSHOT_URL when ready -->
 <div align="center">
   <a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL">
-    <img src="./assets/projects/featured-portfolio.svg" width="100%" alt="Engineering Portfolio & Telemetry Hub"/>
+    <img src="./assets/projects/featured-portfolio.svg" width="100%" alt="Abdul Salim Personal Portfolio Website"/>
   </a>
 
-### Obsidian & Wine Glassmorphic Portfolio & Telemetry Hub
+<br/>
 
-Interactive glassmorphic web portfolio paired with automated GitHub Actions SVG telemetry pipelines.
+### Personal Portfolio Website
+
+A dedicated obsidian-and-wine glassmorphic engineering portfolio showcasing my projects, technical work, and research.
 
 <a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL">SOURCE CODE ↗</a>
 &nbsp; · &nbsp;
 <a href="REPLACE_WITH_YOUR_LIVE_PORTFOLIO_URL">LIVE WEBSITE ↗</a>
+
 </div>
 
-<br/>
+<br/><br/>
 
-<!-- SYMMETRICAL 2x3 ARCHITECTURE GRID -->
+<!-- SYMMETRICAL 2x3 PROJECT GRID -->
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -101,26 +105,22 @@ Interactive glassmorphic web portfolio paired with automated GitHub Actions SVG 
 
 ### Threat Intelligence Aggregator & STIX 2.1 Engine
 
-Ingests multi-source threat feeds, deduplicates indicators, and normalizes records into **STIX 2.1** schemas over async PostgreSQL pipelines.
+Aggregates multi-source threat feeds, deduplicates indicators, and normalizes records into **STIX 2.1** format using Python, FastAPI, Async SQLAlchemy, PostgreSQL, Alembic, and Docker Compose.
 
-`Python` · `FastAPI` · `Async SQLAlchemy` · `Alembic` · `Docker`
-
-<a href="REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL">VIEW ARCHITECTURE ↗</a>
+<a href="REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL">VIEW PROJECT ↗</a>
 
 </td>
 <td width="50%" valign="top">
 
 <a href="REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL">
-  <img src="./assets/projects/fhir-deid.svg" width="100%" alt="Asynchronous FHIR De-Identification Pipeline"/>
+  <img src="./assets/projects/fhir-deid.svg" width="100%" alt="Asynchronous FHIR De-Identification"/>
 </a>
 
-### Asynchronous FHIR De-Identification Pipeline
+### Asynchronous FHIR De-Identification
 
-Off-chain clinical payload scrubber executing **Microsoft Presidio** NER redaction across distributed HL7 FHIR workflows before ledger commitment.
+Privacy-aware healthcare data pipeline executing off-chain **Microsoft Presidio** PII redaction and empirical latency evaluation across distributed HL7 FHIR frameworks.
 
-`Python` · `Presidio` · `HL7 FHIR` · `Async Workers`
-
-<a href="REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL">VIEW ARCHITECTURE ↗</a>
+<a href="REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL">VIEW PROJECT ↗</a>
 
 </td>
 </tr>
@@ -133,9 +133,7 @@ Off-chain clinical payload scrubber executing **Microsoft Presidio** NER redacti
 
 ### V.A.L.A.R. Autonomous Agent Core
 
-Autonomous command core orchestrating **AWS Bedrock** reasoning runtimes with **Model Context Protocol (MCP)** tool servers via FastAPI *(Amazon Developer Hackathon)*.
-
-`AWS Bedrock` · `MCP` · `FastAPI` · `Python`
+Personal AI command center and autonomous agent core integrating **AWS Bedrock** runtime, **Model Context Protocol (MCP)**, and a FastAPI backend *(Amazon Developer Hackathon)*.
 
 <a href="https://github.com/AbdulSalim-4325/VALAR">SOURCE CODE ↗</a>
 
@@ -148,11 +146,9 @@ Autonomous command core orchestrating **AWS Bedrock** reasoning runtimes with **
 
 ### Distributed Feature Flag Evaluation API
 
-Low-latency rule evaluation control plane engineered for deterministic cohort hashing, progressive canary rollouts, and dynamic config propagation.
+High-performance distributed feature flag evaluation platform designed for low-latency configuration rollouts, cohort hashing, and dynamic rule management.
 
-`FastAPI` · `Redis` · `PostgreSQL` · `Consistent Hashing`
-
-<a href="REPLACE_WITH_FEATURE_FLAG_REPOSITORY_URL">VIEW ARCHITECTURE ↗</a>
+<a href="REPLACE_WITH_FEATURE_FLAG_REPOSITORY_URL">VIEW PROJECT ↗</a>
 
 </td>
 </tr>
@@ -160,16 +156,14 @@ Low-latency rule evaluation control plane engineered for deterministic cohort ha
 <td width="50%" valign="top">
 
 <a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">
-  <img src="./assets/projects/webhook-engine.svg" width="100%" alt="Resilient Webhook Delivery & Dispatch Engine"/>
+  <img src="./assets/projects/webhook-engine.svg" width="100%" alt="Resilient Webhook Engine"/>
 </a>
 
-### Resilient Webhook Delivery Engine
+### Resilient Webhook Engine
 
-Fault-tolerant event dispatcher enforcing **idempotency keys**, **HMAC-SHA256** payload signatures, **SSRF egress filtering**, and jittered exponential backoff.
+Fault-tolerant event dispatch engine incorporating **idempotency keys**, **HMAC-SHA256** signature verification, **SSRF protection**, and exponential backoff retries.
 
-`Python` · `HMAC-SHA256` · `SSRF Guard` · `Retry FSM`
-
-<a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">VIEW ARCHITECTURE ↗</a>
+<a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">VIEW PROJECT ↗</a>
 
 </td>
 <td width="50%" valign="top">
@@ -180,11 +174,9 @@ Fault-tolerant event dispatcher enforcing **idempotency keys**, **HMAC-SHA256** 
 
 ### B2B Feedback Analytics API
 
-Multi-tenant ingestion and aggregation service combining async database sessions, Redis rollup caching, and Celery background task orchestration.
+Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions, Redis caching, and Celery background workers.
 
-`FastAPI` · `Async PG` · `Redis` · `Celery`
-
-<a href="REPLACE_WITH_B2B_ANALYTICS_REPOSITORY_URL">VIEW ARCHITECTURE ↗</a>
+<a href="REPLACE_WITH_B2B_ANALYTICS_REPOSITORY_URL">VIEW PROJECT ↗</a>
 
 </td>
 </tr>
@@ -199,52 +191,40 @@ Multi-tenant ingestion and aggregation service combining async database sessions
 
 <div align="center">
 
-<!-- SELF-HOSTED AUTOMATED GLASSMORPHIC TELEMETRY DASHBOARD -->
-<img src="./assets/telemetry-live.svg" width="100%" alt="Live Automated GitHub and LeetCode Glassmorphic Telemetry"/>
-
-<br/><br/>
-
-<!-- FULL-WIDTH CONTRIBUTION ACTIVITY GRAPH (HARMONIZED WINE RED & OBSIDIAN) -->
+<!-- FULL-WIDTH CONTRIBUTION PULSE CHART (WINE RED & OBSIDIAN BLACK) -->
 <a href="https://github.com/AbdulSalim-4325">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=AbdulSalim-4325&bg_color=070609&color=EDE6E9&line=C41E3A&point=FF4D6D&area=true&hide_border=false&border_color=4A0815&custom_title=CONTRIBUTION%20PULSE" width="100%" alt="GitHub Contribution Activity Graph"/>
+  <img src="./assets/charts/activity-pulse.svg" width="100%" alt="GitHub Contribution Pulse Graph"/>
 </a>
 
 <br/><br/>
 
-<!-- BALANCED 2-COLUMN TELEMETRY ROW 1 -->
+<!-- BALANCED 2x2 WINE-RED & OBSIDIAN TELEMETRY GRID -->
 <table>
 <tr>
 <td width="50%" align="center">
   <a href="https://github.com/AbdulSalim-4325">
-    <img src="https://github-readme-stats.vercel.app/api?username=AbdulSalim-4325&show_icons=true&include_all_commits=true&bg_color=070609&title_color=FF4D6D&text_color=EAE2E6&icon_color=C41E3A&border_color=4A0815&border_radius=12" width="100%" alt="GitHub Statistics"/>
+    <img src="./assets/charts/github-stats.svg" width="100%" alt="GitHub Metrics and Streak"/>
   </a>
 </td>
 <td width="50%" align="center">
   <a href="https://github.com/AbdulSalim-4325">
-    <img src="https://streak-stats.demolab.com?user=AbdulSalim-4325&background=070609&border=4A0815&border_radius=12&ring=C41E3A&fire=FF4D6D&currStreakLabel=FF4D6D&sideLabels=EAE2E6&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9E8F95" width="100%" alt="GitHub Contribution Streak"/>
+    <img src="./assets/charts/top-langs.svg" width="100%" alt="Most Used Programming Languages"/>
   </a>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center">
-  <a href="https://github.com/AbdulSalim-4325">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AbdulSalim-4325&layout=compact&langs_count=8&bg_color=070609&title_color=FF4D6D&text_color=EAE2E6&border_color=4A0815&border_radius=12" width="100%" alt="Most Used Programming Languages"/>
+  <a href="https://leetcode.com/u/Abdul_salim_4325/">
+    <img src="./assets/charts/leetcode-card.svg" width="100%" alt="LeetCode Statistics and Activity"/>
   </a>
 </td>
 <td width="50%" align="center">
-  <a href="https://leetcode.com/u/Abdul_salim_4325/">
-    <img src="https://leetcard.jacoblin.cool/Abdul_salim_4325?theme=dark&font=JetBrains%20Mono&ext=activity" width="100%" alt="LeetCode Statistics and Activity"/>
+  <a href="https://www.geeksforgeeks.org/profile/abdulsalin8z9">
+    <img src="./assets/charts/gfg-card.svg" width="100%" alt="GeeksforGeeks Statistics"/>
   </a>
 </td>
 </tr>
 </table>
-
-<br/>
-
-<!-- PROPORTIONED GEEKSFORGEEKS TELEMETRY CARD -->
-<a href="https://www.geeksforgeeks.org/profile/abdulsalin8z9">
-  <img src="https://gfgstatscard.vercel.app/?username=abdulsalin8z9&theme=dark" width="76%" alt="GeeksforGeeks Stats Dashboard"/>
-</a>
 
 </div>
 
@@ -262,7 +242,7 @@ Multi-tenant ingestion and aggregation service combining async database sessions
 
 <br/>
 
-<a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL">READ IEEE MANUSCRIPT ↗</a>
+<a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL">READ PAPER ↗</a>
 &nbsp; · &nbsp;
 <a href="REPLACE_WITH_YOUR_RESEARCH_REPOSITORY_URL">RESEARCH REPOSITORY ↗</a>
 
@@ -274,17 +254,17 @@ Multi-tenant ingestion and aggregation service combining async database sessions
 
 <div align="center">
 
-`Distributed Consensus` &nbsp; · &nbsp; `Zero-Trust Egress` &nbsp; · &nbsp; `Async Stream Processing` &nbsp; · &nbsp; `MCP Agent Runtimes` &nbsp; · &nbsp; `Off-Chain Privacy`
+`Backend Architecture` &nbsp; · &nbsp; `Distributed Systems` &nbsp; · &nbsp; `Asynchronous Processing` &nbsp; · &nbsp; `System Design` &nbsp; · &nbsp; `Cybersecurity` &nbsp; · &nbsp; `Privacy-Aware Data Systems`
 
 </div>
 
 ---
 
-## Connect
+## Let's Connect
 
 <div align="center">
 
-Open to backend engineering roles, distributed systems collaborations, and security research.
+Interested in meaningful engineering projects, research collaboration, and backend engineering opportunities.
 
 <br/>
 
@@ -293,7 +273,7 @@ Open to backend engineering roles, distributed systems collaborations, and secur
 </a>
 &nbsp;
 <a href="mailto:REPLACE_WITH_YOUR_EMAIL">
-  <img src="https://img.shields.io/badge/SEND_DIRECT_EMAIL-4A0815?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=09090D" alt="Send Direct Email"/>
+  <img src="https://img.shields.io/badge/GET_IN_TOUCH-4A0815?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=09090D" alt="Get in touch"/>
 </a>
 
 <br/><br/>

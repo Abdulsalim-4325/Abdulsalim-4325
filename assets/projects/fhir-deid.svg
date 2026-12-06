@@ -1,41 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 240" width="580" height="240" role="img" aria-label="Asynchronous FHIR De-Identification">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="580" height="220" role="img" aria-label="Asynchronous FHIR De-Identification Pipeline">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060608"/><stop offset="100%" stop-color="#22060E"/>
+      <stop offset="0%" stop-color="#050507"/><stop offset="100%" stop-color="#22060E"/>
     </linearGradient>
     <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="100%" stop-color="#5C0A18" stop-opacity="0.34"/>
     </linearGradient>
     <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="50%" stop-color="#FF4D6D" stop-opacity="0.45"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="50%" stop-color="#FF4D6D" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
-    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
     <style>
       .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .flow { stroke-dasharray: 7 12; animation: dash 2.2s linear infinite; }
-      @keyframes dash { to { stroke-dashoffset: -38; } }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     </style>
   </defs>
-  <rect width="580" height="240" rx="16" fill="url(#bg)"/>
-  <circle cx="130" cy="180" r="85" fill="#9E112B" opacity="0.28" filter="url(#orb)"/>
-  <rect x="8" y="8" width="564" height="224" rx="14" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.1"/>
-  <text x="26" y="34" class="mono" font-size="10.5" font-weight="700" fill="#FF6B85" letter-spacing="1.5">PRIVACY ARCHITECTURE // HL7 FHIR</text>
-  <text x="554" y="34" text-anchor="end" class="mono" font-size="10" fill="#9C8E94">OFF-CHAIN</text>
-  <line x1="26" y1="46" x2="554" y2="46" stroke="#C41E3A" stroke-opacity="0.3"/>
-
-  <path class="flow" d="M148,118 L210,118 M358,118 L420,118" stroke="#FF4D6D" stroke-width="2" fill="none"/>
-  <rect x="26" y="86" width="122" height="64" rx="10" fill="#13080C" stroke="#C41E3A" stroke-opacity="0.6"/>
-  <text x="87" y="114" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FFFFFF">RAW FHIR</text>
-  <text x="87" y="132" text-anchor="middle" class="mono" font-size="9.5" fill="#B89DA4">Clinical Bundle</text>
-
-  <rect x="210" y="76" width="148" height="84" rx="12" fill="#2A0710" stroke="#FF4D6D" stroke-width="1.2"/>
-  <text x="284" y="108" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF">PRESIDIO NLP</text>
-  <text x="284" y="127" text-anchor="middle" class="mono" font-size="9.5" fill="#FF8FA3">Async PII Scrubber</text>
-  <text x="284" y="144" text-anchor="middle" class="mono" font-size="9" fill="#D4C9CE">Token Masking</text>
-
-  <rect x="420" y="86" width="134" height="64" rx="10" fill="#13080C" stroke="#C41E3A" stroke-opacity="0.6"/>
-  <text x="487" y="114" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FFFFFF">VERIFIED HASH</text>
-  <text x="487" y="132" text-anchor="middle" class="mono" font-size="9.5" fill="#B89DA4">Zero-PII Ledger</text>
-
-  <text x="26" y="208" class="mono" font-size="10" fill="#D5CDD1">MICROSOFT PRESIDIO · ASYNC WORKERS · DISTRIBUTED FHIR</text>
+  <rect width="580" height="220" rx="18" fill="url(#bg)"/>
+  <circle cx="110" cy="170" r="90" fill="#9E112B" opacity="0.28" filter="url(#orb)"/>
+  <rect x="8" y="8" width="564" height="204" rx="16" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.1"/>
+  <line x1="24" y1="9" x2="556" y2="9" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <rect x="28" y="28" width="188" height="24" rx="12" fill="#3A0815" stroke="#FF4D6D" stroke-opacity="0.5"/>
+  <text x="122" y="44" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FF8FA3">PRIVACY · HL7 FHIR</text>
+  <text x="28" y="92" class="sans" font-size="22" font-weight="800" fill="#FFFFFF">Async FHIR De-Identification</text>
+  <text x="28" y="122" class="sans" font-size="13.5" fill="#D2C7CB">Off-chain Microsoft Presidio PII redaction across</text>
+  <text x="28" y="142" class="sans" font-size="13.5" fill="#D2C7CB">distributed clinical FHIR payloads with latency profiling.</text>
+  <text x="28" y="186" class="mono" font-size="10.5" fill="#FF6B85">PYTHON · MICROSOFT PRESIDIO · HL7 FHIR · ASYNCIO</text>
 </svg>
