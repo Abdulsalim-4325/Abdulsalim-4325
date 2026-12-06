@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 240" width="580" height="240" role="img" aria-label="Distributed Feature Flag Evaluation API">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060608"/><stop offset="100%" stop-color="#22060E"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="100%" stop-color="#5C0A18" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="50%" stop-color="#FF4D6D" stop-opacity="0.45"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+    <style>.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }</style>
+  </defs>
+  <rect width="580" height="240" rx="16" fill="url(#bg)"/>
+  <circle cx="440" cy="170" r="85" fill="#9E112B" opacity="0.26" filter="url(#orb)"/>
+  <rect x="8" y="8" width="564" height="224" rx="14" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.1"/>
+  <text x="26" y="34" class="mono" font-size="10.5" font-weight="700" fill="#FF6B85" letter-spacing="1.5">CONTROL PLANE // SUB-MS ROLLOUTS</text>
+  <text x="554" y="34" text-anchor="end" class="mono" font-size="10" fill="#9C8E94">DISTRIBUTED</text>
+  <line x1="26" y1="46" x2="554" y2="46" stroke="#C41E3A" stroke-opacity="0.3"/>
+
+  <!-- Feature Flag Rule Bars -->
+  <g transform="translate(26, 68)">
+    <rect width="528" height="32" rx="8" fill="#13080C" stroke="#C41E3A" stroke-opacity="0.45"/>
+    <text x="14" y="20" class="mono" font-size="10.5" fill="#FFFFFF">flag.canary_checkout</text>
+    <rect x="260" y="9" width="180" height="14" rx="7" fill="#2A0912"/>
+    <rect x="260" y="9" width="126" height="14" rx="7" fill="#D11D3B"/>
+    <text x="514" y="20" text-anchor="end" class="mono" font-size="10" fill="#FF8FA3">70% ON</text>
+
+    <rect y="42" width="528" height="32" rx="8" fill="#13080C" stroke="#C41E3A" stroke-opacity="0.45"/>
+    <text x="14" y="62" class="mono" font-size="10.5" fill="#FFFFFF">flag.zero_trust_mfa</text>
+    <rect x="260" y="51" width="180" height="14" rx="7" fill="#2A0912"/>
+    <rect x="260" y="51" width="180" height="14" rx="7" fill="#FF4D6D"/>
+    <text x="514" y="62" text-anchor="end" class="mono" font-size="10" fill="#FFFFFF">100% ENFORCED</text>
+
+    <rect y="84" width="528" height="32" rx="8" fill="#13080C" stroke="#C41E3A" stroke-opacity="0.45"/>
+    <text x="14" y="104" class="mono" font-size="10.5" fill="#FFFFFF">flag.edge_rule_eval</text>
+    <rect x="260" y="93" width="180" height="14" rx="7" fill="#2A0912"/>
+    <rect x="260" y="93" width="64" height="14" rx="7" fill="#8B0D24"/>
+    <text x="514" y="104" text-anchor="end" class="mono" font-size="10" fill="#B89DA4">35% COHORT</text>
+  </g>
+
+  <text x="26" y="208" class="mono" font-size="10" fill="#D5CDD1">DETERMINISTIC HASHING · RULE ENGINE · LOW-LATENCY CACHE</text>
+</svg>

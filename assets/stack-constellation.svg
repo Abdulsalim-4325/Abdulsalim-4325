@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Engineering Stack - Glassmorphic Technology Matrix">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="50%" stop-color="#0C070A"/>
+      <stop offset="100%" stop-color="#1A050C"/>
+    </linearGradient>
+    <linearGradient id="panelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="45%" stop-color="#15080D" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#520918" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="borderGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#C41E3A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="orb" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .pulse { animation: p 2.8s ease-in-out infinite; }
+      @keyframes p { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="190" cy="160" r="110" fill="#8B0D24" opacity="0.26" filter="url(#orb)"/>
+  <circle cx="620" cy="240" r="100" fill="#B81430" opacity="0.18" filter="url(#orb)"/>
+  <circle cx="1020" cy="90" r="100" fill="#7A0C22" opacity="0.25" filter="url(#orb)"/>
+
+  <!-- PANEL 1: LANGUAGES -->
+  <g transform="translate(20, 20)">
+    <rect width="372" height="280" rx="16" fill="url(#panelGlass)" stroke="url(#borderGlass)" stroke-width="1.1"/>
+    <line x1="18" y1="1" x2="354" y2="1" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <circle class="pulse" cx="28" cy="30" r="4" fill="#FF4D6D"/>
+    <text x="42" y="34" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.8">LANGUAGES &amp; RUNTIME</text>
+    <line x1="22" y1="48" x2="350" y2="48" stroke="#C41E3A" stroke-opacity="0.3"/>
+
+    <!-- Pills -->
+    <g transform="translate(22, 66)">
+      <rect width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Python</text>
+      <text x="16" y="36" class="mono" font-size="9.5" fill="#B89DA4">AsyncIO · Pydantic</text>
+
+      <rect x="172" y="0" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Go</text>
+      <text x="188" y="36" class="mono" font-size="9.5" fill="#B89DA4">Concurrency · APIs</text>
+
+      <rect x="0" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Java</text>
+      <text x="16" y="94" class="mono" font-size="9.5" fill="#B89DA4">Graphs · DSA · Core</text>
+
+      <rect x="172" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">C</text>
+      <text x="188" y="94" class="mono" font-size="9.5" fill="#B89DA4">Memory · Systems</text>
+
+      <rect x="0" y="116" width="328" height="44" rx="10" fill="#18080D" stroke="#FF4D6D" stroke-opacity="0.35"/>
+      <text x="16" y="137" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Solidity &amp; Off-Chain Hybrid</text>
+      <text x="16" y="152" class="mono" font-size="9.5" fill="#FF8FA3">Smart Contracts · Privacy Boundaries</text>
+    </g>
+
+    <text x="22" y="256" class="mono" font-size="10" fill="#9E8C92">TYPE-SAFE · LOW-OVERHEAD · SYSTEMS-FIRST</text>
+  </g>
+
+  <!-- PANEL 2: BACKEND & DATA -->
+  <g transform="translate(414, 20)">
+    <rect width="372" height="280" rx="16" fill="url(#panelGlass)" stroke="url(#borderGlass)" stroke-width="1.1"/>
+    <line x1="18" y1="1" x2="354" y2="1" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <circle class="pulse" cx="28" cy="30" r="4" fill="#FF4D6D"/>
+    <text x="42" y="34" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.8">BACKEND &amp; DATA SYSTEMS</text>
+    <line x1="22" y1="48" x2="350" y2="48" stroke="#C41E3A" stroke-opacity="0.3"/>
+
+    <g transform="translate(22, 66)">
+      <rect width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">FastAPI</text>
+      <text x="16" y="36" class="mono" font-size="9.5" fill="#B89DA4">Async REST · OpenAPI</text>
+
+      <rect x="172" y="0" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">PostgreSQL</text>
+      <text x="188" y="36" class="mono" font-size="9.5" fill="#B89DA4">SQLAlchemy · Alembic</text>
+
+      <rect x="0" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Redis</text>
+      <text x="16" y="94" class="mono" font-size="9.5" fill="#B89DA4">Cache · Rate Limit</text>
+
+      <rect x="172" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Celery</text>
+      <text x="188" y="94" class="mono" font-size="9.5" fill="#B89DA4">Distributed Workers</text>
+
+      <rect x="0" y="116" width="328" height="44" rx="10" fill="#18080D" stroke="#FF4D6D" stroke-opacity="0.35"/>
+      <text x="16" y="137" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">AWS Bedrock · MCP · Presidio</text>
+      <text x="16" y="152" class="mono" font-size="9.5" fill="#FF8FA3">Agent Runtimes · PII Redaction · FHIR</text>
+    </g>
+
+    <text x="22" y="256" class="mono" font-size="10" fill="#9E8C92">NON-BLOCKING IO · ACID STATE · PIPELINES</text>
+  </g>
+
+  <!-- PANEL 3: INFRASTRUCTURE & SECURITY -->
+  <g transform="translate(808, 20)">
+    <rect width="372" height="280" rx="16" fill="url(#panelGlass)" stroke="url(#borderGlass)" stroke-width="1.1"/>
+    <line x1="18" y1="1" x2="354" y2="1" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <circle class="pulse" cx="28" cy="30" r="4" fill="#FF4D6D"/>
+    <text x="42" y="34" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.8">INFRASTRUCTURE &amp; SECURITY</text>
+    <line x1="22" y1="48" x2="350" y2="48" stroke="#C41E3A" stroke-opacity="0.3"/>
+
+    <g transform="translate(22, 66)">
+      <rect width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Docker Compose</text>
+      <text x="16" y="36" class="mono" font-size="9.5" fill="#B89DA4">Isolated Stacks</text>
+
+      <rect x="172" y="0" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="21" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Linux &amp; Bash</text>
+      <text x="188" y="36" class="mono" font-size="9.5" fill="#B89DA4">Kernel · Automation</text>
+
+      <rect x="0" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="16" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">STIX 2.1</text>
+      <text x="16" y="94" class="mono" font-size="9.5" fill="#B89DA4">Threat Normalization</text>
+
+      <rect x="172" y="58" width="156" height="44" rx="10" fill="#12070B" stroke="#C41E3A" stroke-opacity="0.45"/>
+      <text x="188" y="79" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">HMAC &amp; SSRF</text>
+      <text x="188" y="94" class="mono" font-size="9.5" fill="#B89DA4">Zero-Trust Delivery</text>
+
+      <rect x="0" y="116" width="328" height="44" rx="10" fill="#18080D" stroke="#FF4D6D" stroke-opacity="0.35"/>
+      <text x="16" y="137" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Git · GitHub Actions · Postman</text>
+      <text x="16" y="152" class="mono" font-size="9.5" fill="#FF8FA3">CI/CD Telemetry · Contract Testing</text>
+    </g>
+
+    <text x="22" y="256" class="mono" font-size="10" fill="#9E8C92">CONTAINERIZED · OBSERVABLE · HARDENED</text>
+  </g>
+</svg>
