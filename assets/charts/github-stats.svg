@@ -35,7 +35,7 @@
 
   <g transform="translate(28, 68)">
     <rect width="164" height="74" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.45"/>
-    <text x="16" y="36" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">273</text>
+    <text x="16" y="36" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">274</text>
     <text x="16" y="57" class="mono" font-size="10" fill="#FF8FA3">CONTRIBUTIONS</text>
 
     <rect x="180" width="164" height="74" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.45"/>
@@ -43,13 +43,13 @@
     <text x="196" y="57" class="mono" font-size="10" fill="#D4C9CE">ACTIVE STREAK</text>
 
     <rect x="360" width="164" height="74" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.45"/>
-    <text x="376" y="36" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">10</text>
+    <text x="376" y="36" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">7</text>
     <text x="376" y="57" class="mono" font-size="10" fill="#D4C9CE">OWNED REPOS</text>
   </g>
 
   <g transform="translate(28, 156)">
     <rect width="164" height="68" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.35"/>
-    <text x="16" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">265</text>
+    <text x="16" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">266</text>
     <text x="16" y="53" class="mono" font-size="10" fill="#B89DA4">COMMITS (YTD)</text>
 
     <rect x="180" width="164" height="68" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.35"/>
@@ -57,9 +57,9 @@
     <text x="196" y="53" class="mono" font-size="10" fill="#B89DA4">LONGEST STREAK</text>
 
     <rect x="360" width="164" height="68" rx="12" fill="#10060A" stroke="#C41E3A" stroke-opacity="0.35"/>
-    <text x="376" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">11 / 0</text>
+    <text x="376" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">0 / 0</text>
     <text x="376" y="53" class="mono" font-size="10" fill="#B89DA4">PRS / FOLLOWERS</text>
   </g>
 
-  <text x="28" y="246" class="mono" font-size="9.5" fill="#8E7E84">SYNCED: 2026-12-06 17:20 UTC</text>
+  <text x="28" y="246" class="mono" font-size="9.5" fill="#8E7E84">SYNCED: 2026-12-06 17:50 UTC</text>
 </svg>
