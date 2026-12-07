@@ -102,7 +102,7 @@ Multi-category e-commerce platform featuring an interactive Three.js 3D showroom
 
 <!-- Replace ./assets/projects/threat-intel.svg with your updated Threat Intelligence Dashboard screenshot -->
 <a href="REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL">
-  <img src="./assets/projects/threat-intel.svg" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
+  <img src="./assets/projects/THREAT_ENGINE_Image.png" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
 </a>
 
 ### Threat Intelligence Aggregator & STIX 2.1 Engine
@@ -116,7 +116,7 @@ Aggregates multi-source threat feeds, deduplicates indicators, and normalizes re
 
 <!-- Replace ./assets/projects/valar.svg with your updated V.A.L.A.R. Dashboard screenshot -->
 <a href="https://github.com/AbdulSalim-4325/VALAR">
-  <img src="./assets/projects/valar.svg" width="100%" alt="V.A.L.A.R. Autonomous Agent Core"/>
+  <img src="./assets/projects/VALAAR_Image.png" width="100%" alt="V.A.L.A.R. Autonomous Agent Core"/>
 </a>
 
 ### V.A.L.A.R. Autonomous Agent Core
@@ -159,7 +159,7 @@ High-performance distributed feature flag evaluation platform designed for low-l
 <td width="50%" valign="top">
 
 <a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">
-  <img src="./assets/projects/webhook-engine.svg" width="100%" alt="Resilient Webhook Engine"/>
+  <img src="./assets/projects/Webhook_dispatcher_image.jpg" width="100%" alt="Resilient Webhook Engine"/>
 </a>
 
 ### Resilient Webhook Engine
