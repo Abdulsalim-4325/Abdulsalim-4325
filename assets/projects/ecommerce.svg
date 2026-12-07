@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="ABS CODE Global E-Commerce Platform UI Slot">
+  <defs>
+    <linearGradient id="fadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000"/><stop offset="6%" stop-color="#fff"/><stop offset="94%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="fadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000"/><stop offset="6%" stop-color="#fff"/><stop offset="94%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <mask id="blend">
+      <rect width="1200" height="420" fill="url(#fadeX)"/>
+      <rect width="1200" height="420" fill="url(#fadeY)" style="mix-blend-mode:multiply"/>
+    </mask>
+    <radialGradient id="wineAura" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#8B0D24" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#22050D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="50%" stop-color="#14060A" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#4A0815" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#C41E3A" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+  <g mask="url(#blend)">
+    <rect width="1200" height="420" fill="url(#wineAura)"/>
+    <rect x="24" y="18" width="1152" height="384" rx="22" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+    <rect x="52" y="42" width="1096" height="336" rx="16" fill="#090507" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.28" stroke-dasharray="6 6"/>
+  </g>
+  <text x="600" y="196" text-anchor="middle" class="sans" font-size="32" font-weight="800" fill="#FFFFFF">ABS CODE E-Commerce Platform</text>
+  <text x="600" y="232" text-anchor="middle" class="mono" font-size="13" fill="#FF8FA3" letter-spacing="1.4">STOREFRONT &amp; ADMIN UI PREVIEW SLOT</text>
+</svg>

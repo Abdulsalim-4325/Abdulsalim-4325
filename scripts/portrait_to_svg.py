@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """
-Generate a white-pixel paper-sketch -> full-portrait bloom transition inside
-assets/hero-hud.svg from a cutout portrait image.
-
-Each non-background pixel is sketched in crisp white ink (like drawing pixel by
-pixel on dark paper, prioritizing edges and facial contours first), then
-transitions smoothly into the full portrait.
+Generate a high-definition fine white-pixel sketch -> complete portrait reveal
+inside assets/hero-portrait.svg, covering the left-to-middle region and
+blending smoothly into the dark environment.
 
 Usage:
     python3 scripts/portrait_to_svg.py assets/portrait.jpg
@@ -21,7 +18,7 @@ import tempfile
 import zlib
 from pathlib import Path
 
-HERO_SVG = Path(__file__).resolve().parent.parent / "assets" / "hero-hud.svg"
+HERO_SVG = Path(__file__).resolve().parent.parent / "assets" / "hero-portrait.svg"
 
 
 def decode_png_rgb(png_bytes: bytes) -> tuple[int, int, list[bytearray]]:
@@ -124,28 +121,28 @@ def to_png_bytes(image_path: Path, size: int = 512) -> bytes:
 
 
 def crop_portrait_frame(w: int, h: int, rows: list[bytearray]) -> tuple[int, int, list[bytearray]]:
-    # Frame 350x404 aspect ratio (~0.866) tightly around head, hair, face, and shoulders
-    y0 = max(0, int(h * 0.02))
+    # Preserve full square/slightly vertical portrait with generous breathing room
+    y0 = max(0, int(h * 0.01))
     y1 = h
     ch = y1 - y0
-    cw = min(w, int(ch * (350 / 404)))
+    cw = min(w, int(ch * (520 / 496)))
     x0 = max(0, (w - cw) // 2)
     cropped = [bytearray(rows[y][x0 * 3 : (x0 + cw) * 3]) for y in range(y0, y1)]
     return cw, ch, cropped
 
 
-def build_white_pixel_sketch_svg(
-    cw: int, ch: int, rows: list[bytearray], cols: int = 44, r_count: int = 50
+def build_fine_white_sketch_svg(
+    cw: int, ch: int, rows: list[bytearray], cols: int = 64, r_count: int = 62
 ) -> tuple[str, str]:
     """
-    Build crisp white pixels that draw the portrait pixel by pixel like ink on paper,
-    returning (css_delay_rules, rect_elements).
+    Build an ultra-fine 64x62 white-pixel grid that sketches contours & highlights
+    pixel by pixel like white ink on obsidian paper, then smoothly blooms into the
+    complete high-res portrait.
     """
-    fx, fy, fw, fh = 30.0, 33.0, 350.0, 404.0
+    fx, fy, fw, fh = 20.0, 12.0, 520.0, 496.0
     pw = fw / cols
     ph = fh / r_count
 
-    # Downsample grid luminance
     lum = [[0.0] * cols for _ in range(r_count)]
     for r in range(r_count):
         sy0 = int(r * ch / r_count)
@@ -165,8 +162,7 @@ def build_white_pixel_sketch_svg(
             rv, gv, bv = sr / cnt, sg / cnt, sb / cnt
             lum[r][c] = (0.299 * rv + 0.587 * gv + 0.114 * bv) / 255.0
 
-    # Compute edge strength + paper-sketch order
-    buckets = 56
+    buckets = 72
     rects: list[str] = []
     for r in range(r_count):
         for c in range(cols):
@@ -175,53 +171,45 @@ def build_white_pixel_sketch_svg(
             gy = (lum[min(r_count - 1, r + 1)][c] - lum[max(0, r - 1)][c]) * 0.5
             edge = math.hypot(gx, gy)
 
-            # Skip pure-black cutout background so only subject is drawn
-            if l < 0.055 and edge < 0.045:
+            # Ignore pure-black cutout background
+            if l < 0.045 and edge < 0.04:
                 continue
 
-            # White-ink sketch weight: edges & facial highlights shine bright white,
-            # midtones & hair draw with finer stipple alpha like pencil/white ink on black paper
-            ink_alpha = min(1.0, max(0.24, edge * 2.4 + l * 0.72))
-            if edge > 0.10:
-                fill = "#FFFFFF"
-            elif l > 0.45:
-                fill = "#F5EFF1"
-            else:
-                fill = "#D9CED2"
+            ink_alpha = min(1.0, max(0.22, edge * 2.7 + l * 0.78))
+            fill = "#FFFFFF" if edge > 0.08 or l > 0.48 else "#E7DCE0"
 
-            # Drawing order: contour strokes first (top-to-bottom sweep), then shading fill
-            contour_bias = 0.0 if edge > 0.08 else 0.34
-            sweep = (r / r_count) * 0.48 + (c / cols) * 0.14 + contour_bias
+            contour_bias = 0.0 if edge > 0.07 else 0.30
+            sweep = (r / r_count) * 0.52 + (c / cols) * 0.14 + contour_bias
             bucket = min(buckets - 1, max(0, int(sweep * (buckets - 1))))
 
-            px = fx + c * pw + 0.4
-            py = fy + r * ph + 0.4
-            rw = max(1.5, pw - 0.85)
-            rh = max(1.5, ph - 0.85)
+            px = fx + c * pw + 0.45
+            py = fy + r * ph + 0.45
+            rw = max(1.2, pw - 0.9)
+            rh = max(1.2, ph - 0.9)
             rects.append(
                 f'<rect x="{px:.1f}" y="{py:.1f}" width="{rw:.2f}" height="{rh:.2f}" '
-                f'rx="1.1" fill="{fill}" fill-opacity="{ink_alpha:.2f}" class="wp d{bucket}"/>'
+                f'rx="0.9" fill="{fill}" fill-opacity="{ink_alpha:.2f}" class="wp d{bucket}"/>'
             )
 
     css_lines = [
-        ".wp { opacity: 0; animation: whiteSketch 10.5s ease-in-out infinite; }",
+        ".wp { opacity: 0; animation: whiteSketch 11s ease-in-out infinite; }",
         "@keyframes whiteSketch {",
         "  0% { opacity: 0; }",
-        "  8% { opacity: 1; }",
-        "  44% { opacity: 1; }",
-        "  56% { opacity: 0.12; }",
-        "  86% { opacity: 0.05; }",
-        "  96%, 100% { opacity: 0; }",
+        "  7% { opacity: 1; }",
+        "  42% { opacity: 1; }",
+        "  54% { opacity: 0.08; }",
+        "  88% { opacity: 0; }",
+        "  100% { opacity: 0; }",
         "}",
     ]
     for b in range(buckets):
-        delay = (b / (buckets - 1)) * 3.1
+        delay = (b / (buckets - 1)) * 3.0
         css_lines.append(f".d{b} {{ animation-delay: {delay:.2f}s; }}")
 
-    return "\n      ".join(css_lines), "\n        ".join(rects)
+    return "\n      ".join(css_lines), "\n      ".join(rects)
 
 
-def embed_white_pixel_portrait(image_path: Path) -> None:
+def embed_fine_white_portrait(image_path: Path) -> None:
     if not image_path.exists():
         raise FileNotFoundError(f"Portrait image not found: {image_path}")
 
@@ -231,25 +219,9 @@ def embed_white_pixel_portrait(image_path: Path) -> None:
 
     cropped_png = encode_png_rgb(cw, ch, cropped)
     data_uri = "data:image/png;base64," + base64.b64encode(cropped_png).decode("ascii")
-    sketch_css, sketch_rects = build_white_pixel_sketch_svg(cw, ch, cropped)
+    sketch_css, sketch_rects = build_fine_white_sketch_svg(cw, ch, cropped)
 
     svg = HERO_SVG.read_text(encoding="utf-8")
-
-    # Inject portrait gradient + sketch CSS
-    vignette_defs = """
-    <radialGradient id="portraitVignette" cx="50%" cy="46%" r="58%">
-      <stop offset="60%" stop-color="#040406" stop-opacity="0"/>
-      <stop offset="92%" stop-color="#1A050B" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#050304" stop-opacity="0.92"/>
-    </radialGradient>
-    <radialGradient id="wineRimBehind" cx="50%" cy="42%" r="52%">
-      <stop offset="0%" stop-color="#C41E3A" stop-opacity="0.34"/>
-      <stop offset="65%" stop-color="#5C0A18" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#040406" stop-opacity="0"/>
-    </radialGradient>"""
-
-    if 'id="portraitVignette"' not in svg:
-        svg = svg.replace("</defs>", f"{vignette_defs}\n  </defs>", 1)
 
     svg = re.sub(
         r"/\* WHITE_PIXEL_CSS_START \*/.*?/\* WHITE_PIXEL_CSS_END \*/\s*",
@@ -264,32 +236,29 @@ def embed_white_pixel_portrait(image_path: Path) -> None:
     )
 
     slot_block = f"""<!-- PORTRAIT_IMAGE_SLOT -->
-      <!-- Soft Wine-Red Rim Glow Behind Subject -->
-      <rect x="30" y="33" width="350" height="404" fill="url(#wineRimBehind)"/>
-      <!-- High-Res Portrait Transition Reveal -->
-      <image href="{data_uri}" x="30" y="33" width="350" height="404" preserveAspectRatio="xMidYMid slice" opacity="0">
-        <animate attributeName="opacity" values="0;0;0.98;0.98;0" keyTimes="0;0.34;0.54;0.86;0.97" dur="10.5s" repeatCount="indefinite"/>
+      <!-- High-Res Complete Portrait (Blooms cleanly over white-pixel sketch) -->
+      <image href="{data_uri}" x="20" y="12" width="520" height="496" preserveAspectRatio="xMidYMid slice" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.30;0.48;0.88;0.98" dur="11s" repeatCount="indefinite"/>
       </image>
-      <!-- White-Pixel Sketch Drawing Layer (Draws Pixel by Pixel on Paper) -->
+      <!-- Ultra-Fine White-Pixel Paper Sketch Layer -->
       <g id="white-pixel-sketch">
         {sketch_rects}
-      </g>
-      <rect x="30" y="33" width="350" height="404" fill="url(#portraitVignette)"/>"""
+      </g>"""
 
     pattern = re.compile(
-        r"<!-- PORTRAIT_IMAGE_SLOT -->.*?(?=\s*</g>\s*<!-- Minimal HUD Corner Reticles)",
+        r"<!-- PORTRAIT_IMAGE_SLOT -->.*?(?=\s*</g>\s*<!-- RIGHT:)",
         re.DOTALL,
     )
     if not pattern.search(svg):
-        raise RuntimeError("Could not locate PORTRAIT_IMAGE_SLOT in hero-hud.svg")
+        raise RuntimeError("Could not locate PORTRAIT_IMAGE_SLOT in hero-portrait.svg")
 
-    updated = pattern.sub(slot_block, svg, count=1)
+    updated = pattern.sub(slot_block + "\n  ", svg, count=1)
     HERO_SVG.write_text(updated, encoding="utf-8")
-    print(f"Embedded white-pixel paper-sketch transition ({cw}x{ch} crop, 44x50 grid) into {HERO_SVG}")
+    print(f"Embedded fine 64x62 white-pixel portrait ({cw}x{ch}) into {HERO_SVG}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Usage: python3 scripts/portrait_to_svg.py <path-to-portrait-image>")
         sys.exit(1)
-    embed_white_pixel_portrait(Path(sys.argv[1]))
+    embed_fine_white_portrait(Path(sys.argv[1]))

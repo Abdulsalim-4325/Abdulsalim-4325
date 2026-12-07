@@ -6,132 +6,73 @@
   <title>Abdul Salim — Distributed Systems &amp; Backend Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="neural-canvas" aria-hidden="true"></canvas>
   <div class="ambient-orb orb-1" aria-hidden="true"></div>
   <div class="ambient-orb orb-2" aria-hidden="true"></div>
-  <div class="ambient-orb orb-3" aria-hidden="true"></div>
 
   <header class="glass-nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span class="mono">ABDULSALIM<span class="wine-text">::4325</span></span>
-      </a>
+      <a href="#top" class="brand mono">ABDUL SALIM</a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#manifesto">Manifesto</a>
-        <a href="#stack">Stack</a>
-        <a href="#systems">Work</a>
-        <a href="#telemetry">Telemetry</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#systems">Selected Work</a>
+        <a href="#telemetry">Activity</a>
         <a href="#research">Research</a>
       </nav>
-      <button id="cmd-trigger" class="cmd-btn mono" type="button" title="Open Command Palette">
-        <span>⌘K</span> <span class="cmd-label">COMMAND</span>
-      </button>
+      <button id="cmd-trigger" class="cmd-btn mono" type="button">⌘K</button>
     </div>
   </header>
 
   <main id="top" class="container">
-    <!-- HERO: BIG WHITE-PIXEL PAPER-SKETCH PORTRAIT ON LEFT + NAME & CYCLING ROLES -->
-    <section class="hero glass-panel spotlight">
-      <div class="portrait-frame" id="portrait-frame" aria-label="White-Pixel Sketch Portrait Transition" title="Click to replay white-pixel drawing">
-        <canvas id="portrait-bloom-canvas" width="320" height="380"></canvas>
-        <div class="portrait-tag mono">
-          <span class="live-dot"></span> ABDULSALIM · 4325
-        </div>
+    <!-- TOP BANNER ABOVE HERO -->
+    <section class="top-banner" aria-label="Portfolio Banner">
+      <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/top-banner.svg" alt="Abdul Salim Engineering Banner" />
+    </section>
+
+    <!-- HERO: LARGE LEFT-TO-MIDDLE WHITE-PIXEL SKETCH PORTRAIT + CALLIGRAPHY NAME & ROLES -->
+    <section class="hero">
+      <div class="portrait-blend" id="portrait-frame" title="Click to replay drawing">
+        <canvas id="portrait-bloom-canvas" width="480" height="480"></canvas>
       </div>
 
       <div class="hero-identity">
-        <div class="status-pill mono">
-          <span class="live-dot"></span> BACKEND · DISTRIBUTED SYSTEMS · SECURITY
-        </div>
-        <h1 class="hero-name reveal-name">ABDUL SALIM</h1>
+        <h1 class="calligraphy-name">Abdul Salim</h1>
         <div class="role-track glass-inset">
           <span class="role-bar"></span>
           <span id="role-display" class="mono role-text">Distributed Systems Architect</span>
         </div>
-        <p class="hero-summary">
-          Building backend systems engineered for deterministic failure recovery, low-latency asynchronous pipelines, and privacy-preserving architecture.
-        </p>
-        <div class="hero-actions">
-          <a href="#systems" class="btn-primary">Selected Work</a>
-          <a href="https://github.com/AbdulSalim-4325" target="_blank" rel="noreferrer" class="btn-glass">GitHub Profile ↗</a>
-        </div>
       </div>
     </section>
 
-    <!-- 01 // MANIFESTO -->
-    <section id="manifesto" class="section">
-      <div class="section-head">
-        <span class="mono section-kicker">01 // ENGINEERING MANIFESTO</span>
-        <h2>Built for Real-World Failure Modes</h2>
-      </div>
-      <div class="grid-3">
-        <article class="glass-card spotlight">
-          <span class="card-num mono">01</span>
-          <h3>Deterministic Resilience</h3>
-          <p>Idempotent execution, exponential backoff with jitter, and clean fault isolation so distributed workflows degrade gracefully under stress.</p>
-        </article>
-        <article class="glass-card spotlight">
-          <span class="card-num mono">02</span>
-          <h3>Privacy by Architecture</h3>
-          <p>Off-chain Presidio PII redaction, cryptographic HMAC-SHA256 webhook verification, SSRF egress filtering, and STIX 2.1 threat normalization.</p>
-        </article>
-        <article class="glass-card spotlight">
-          <span class="card-num mono">03</span>
-          <h3>Measured Performance</h3>
-          <p>Empirical latency benchmarking across async SQLAlchemy sessions, Celery background queues, Redis rollups, and sub-millisecond flag engines.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 // STACK -->
+    <!-- TECH STACK WITH LOGOS -->
     <section id="stack" class="section">
       <div class="section-head">
-        <span class="mono section-kicker">02 // STACK MATRIX</span>
-        <h2>Core Technologies</h2>
+        <h2 class="mono">TECH STACK</h2>
       </div>
-      <div class="grid-3">
-        <div class="glass-card spotlight">
-          <h3 class="mono wine-text">LANGUAGES</h3>
-          <div class="chip-wrap">
-            <span class="chip">Python</span><span class="chip">Go</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">Solidity</span>
-          </div>
-        </div>
-        <div class="glass-card spotlight">
-          <h3 class="mono wine-text">BACKEND &amp; DATA</h3>
-          <div class="chip-wrap">
-            <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Async SQLAlchemy</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Alembic</span>
-          </div>
-        </div>
-        <div class="glass-card spotlight">
-          <h3 class="mono wine-text">INFRA &amp; AI SYSTEMS</h3>
-          <div class="chip-wrap">
-            <span class="chip">Docker Compose</span><span class="chip">Linux</span><span class="chip">AWS Bedrock</span><span class="chip">MCP</span><span class="chip">Presidio</span><span class="chip">STIX 2.1</span>
-          </div>
-        </div>
+      <div class="blend-panel">
+        <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/stack-constellation.svg" alt="Engineering Tech Stack Logos" class="full-svg" />
       </div>
     </section>
 
-    <!-- 03 // SELECTED WORK -->
+    <!-- SELECTED WORK -->
     <section id="systems" class="section">
       <div class="section-head">
-        <span class="mono section-kicker">03 // SELECTED WORK</span>
-        <h2>Featured Portfolio &amp; Projects</h2>
+        <h2 class="mono">SELECTED WORK</h2>
       </div>
 
-      <!-- Spacious Featured Portfolio Website Display -->
+      <!-- Featured 1: Actual Portfolio Website Screenshot -->
       <article class="glass-panel featured-showcase spotlight">
         <div class="featured-frame">
-          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/projects/featured-portfolio.svg" alt="Personal Portfolio Website Showcase" />
+          <img src="portfolio-screenshot.png" alt="Abdul Salim Personal Portfolio Website" />
         </div>
         <div class="featured-meta">
           <div>
             <h3>Personal Portfolio Website</h3>
-            <p>A dedicated obsidian-and-wine glassmorphic engineering portfolio showcasing projects, technical work, and research.</p>
+            <p>Dedicated engineering portfolio showcasing projects, distributed systems architecture, and security research.</p>
           </div>
           <div class="hero-actions">
             <a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL" class="btn-primary">Source Code ↗</a>
@@ -140,53 +81,71 @@
         </div>
       </article>
 
+      <!-- Featured 2: ABS CODE E-Commerce UI Showcase -->
+      <article class="glass-panel featured-showcase spotlight" style="margin-top: 24px;">
+        <div class="featured-frame">
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/projects/ecommerce.svg" alt="ABS CODE Global E-Commerce Platform UI" />
+        </div>
+        <div class="featured-meta">
+          <div>
+            <h3>ABS CODE Global E-Commerce Platform</h3>
+            <p>Multi-category e-commerce platform with interactive Three.js 3D showroom, multi-currency localization, multi-method 2FA, 14-module admin console, and FastAPI + PostgreSQL + Redis + Celery backend.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="REPLACE_WITH_ECOMMERCE_REPOSITORY_URL" class="btn-primary">Source Code ↗</a>
+            <a href="REPLACE_WITH_ECOMMERCE_LIVE_URL" class="btn-glass">Live Preview ↗</a>
+          </div>
+        </div>
+      </article>
+
       <div id="projects-grid" class="grid-2" style="margin-top: 24px;"></div>
     </section>
 
-    <!-- 04 // TELEMETRY -->
+    <!-- ENGINEERING ACTIVITY -->
     <section id="telemetry" class="section">
       <div class="section-head">
-        <span class="mono section-kicker">04 // LIVE TELEMETRY</span>
-        <h2>Activity &amp; Problem Solving</h2>
+        <h2 class="mono">ENGINEERING ACTIVITY</h2>
       </div>
-      <div class="glass-panel telemetry-wrap">
-        <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/activity-pulse.svg" alt="GitHub Contribution Pulse" class="telemetry-full" />
+      <div class="blend-panel">
+        <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/contribution-snake.svg" alt="GitHub Red Square Snake Graph" class="telemetry-full" />
         <div class="telemetry-grid">
           <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/github-stats.svg" alt="GitHub Metrics" />
-          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/top-langs.svg" alt="Language Distribution" />
+          <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/top-langs.svg" alt="Languages" />
           <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/leetcode-card.svg" alt="LeetCode Telemetry" />
           <img src="https://raw.githubusercontent.com/Abdulsalim-4325/Abdulsalim-4325/main/assets/charts/gfg-card.svg" alt="GeeksforGeeks Telemetry" />
         </div>
       </div>
     </section>
 
-    <!-- 05 // RESEARCH -->
+    <!-- RESEARCH: 2 PAPERS -->
     <section id="research" class="section">
       <div class="section-head">
-        <span class="mono section-kicker">05 // APPLIED RESEARCH</span>
-        <h2>IEEE Manuscript</h2>
+        <h2 class="mono">RESEARCH</h2>
       </div>
-      <div class="glass-panel research-card spotlight">
-        <span class="status-pill mono">HEALTHCARE PRIVACY · OFF-CHAIN BENCHMARKING</span>
+
+      <article class="glass-panel research-card spotlight">
+        <h3>Scalable FHIR-Compliant Blockchain Framework for Healthcare Databases</h3>
+        <p>Architecture combining HL7 FHIR interoperability, off-chain encrypted storage, and scalable blockchain verification for clinical records.</p>
+        <div class="hero-actions">
+          <a href="REPLACE_WITH_SCALABLE_FHIR_PAPER_URL" class="btn-primary">Read Paper ↗</a>
+          <a href="REPLACE_WITH_SCALABLE_FHIR_REPO_URL" class="btn-glass">Research Repository ↗</a>
+        </div>
+      </article>
+
+      <article class="glass-panel research-card spotlight" style="margin-top: 20px;">
         <h3>Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks</h3>
-        <p>Benchmarks Microsoft Presidio NER latency, throughput saturation, and end-to-end redaction overhead across distributed HL7 FHIR healthcare data pipelines prior to immutable ledger commitment.</p>
+        <p>Evaluating Microsoft Presidio NER latency, throughput saturation, and privacy guarantees across distributed HL7 FHIR healthcare pipelines.</p>
         <div class="hero-actions">
           <a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL" class="btn-primary">Read Paper ↗</a>
           <a href="REPLACE_WITH_YOUR_RESEARCH_REPOSITORY_URL" class="btn-glass">Research Repository ↗</a>
         </div>
-      </div>
+      </article>
     </section>
   </main>
 
-  <footer class="glass-footer mono">
-    ENGINEER WITH INTENT · MEASURE THE RESULTS · ABDULSALIM-4325
-  </footer>
-
-  <!-- Project Inspector Modal -->
   <div id="arch-modal" class="modal-backdrop" hidden>
     <div class="modal-card glass-panel">
       <button id="modal-close" class="modal-close mono" type="button">ESC ✕</button>
-      <span id="modal-tag" class="mono wine-text"></span>
       <h3 id="modal-title"></h3>
       <p id="modal-desc"></p>
       <div id="modal-stack" class="chip-wrap"></div>
@@ -196,10 +155,9 @@
     </div>
   </div>
 
-  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
   <div id="cmd-modal" class="modal-backdrop" hidden>
     <div class="modal-card glass-panel cmd-box">
-      <input id="cmd-input" class="cmd-input mono" type="text" placeholder="Jump to section or project (e.g. valar, fhir, webhook)..." autocomplete="off" />
+      <input id="cmd-input" class="cmd-input mono" type="text" placeholder="Jump to section or project..." autocomplete="off" />
       <ul id="cmd-list" class="cmd-list mono"></ul>
     </div>
   </div>

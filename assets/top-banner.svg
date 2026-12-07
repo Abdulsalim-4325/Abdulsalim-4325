@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="Abdul Salim - Engineering Portfolio Banner">
+  <defs>
+    <!-- Feathered Horizontal & Vertical Fade Mask so banner blends into environment -->
+    <linearGradient id="fadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="10%" stop-color="#FFFFFF"/>
+      <stop offset="90%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="fadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="envBlend">
+      <rect width="1200" height="185" fill="url(#fadeX)"/>
+      <rect width="1200" height="185" fill="url(#fadeY)" style="mix-blend-mode:multiply"/>
+    </mask>
+
+    <linearGradient id="wineWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090406" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#4A0815" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#A6122D" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="glassVeil" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF4D6D" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#C41E3A" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <g mask="url(#envBlend)">
+    <rect width="1200" height="185" fill="url(#topGlow)"/>
+    <path d="M0,0 L1200,0 L1200,118 C960,168 740,86 520,126 C300,164 140,104 0,138 Z" fill="url(#wineWave)"/>
+    <path d="M0,138 C140,104 300,164 520,126 C740,86 960,168 1200,118" fill="none" stroke="#FF4D6D" stroke-opacity="0.45" stroke-width="1.6" filter="url(#softGlow)"/>
+    <path d="M80,24 Q600,4 1120,24 L1120,108 Q600,134 80,108 Z" fill="url(#glassVeil)"/>
+  </g>
+
+  <text x="600" y="76" text-anchor="middle" class="sans" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="6">ABDUL SALIM</text>
+  <text x="600" y="106" text-anchor="middle" class="mono" font-size="12" fill="#F2D7DD" letter-spacing="3.2">BACKEND ENGINEERING  ·  DISTRIBUTED SYSTEMS  ·  SECURITY</text>
+</svg>
