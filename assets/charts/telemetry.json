@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-23T22:39:39.626480Z",
+  "github": {
+    "repos": 7,
+    "stars": 0,
+    "followers": 0,
+    "prs": 1,
+    "commits": 306,
+    "total_contribs": 314,
+    "cur_streak": 2,
+    "max_streak": 66,
+    "langs": [
+      [
+        "Python",
+        282794
+      ],
+      [
+        "JavaScript",
+        225955
+      ],
+      [
+        "HTML",
+        183505
+      ],
+      [
+        "CSS",
+        81916
+      ],
+      [
+        "TypeScript",
+        38628
+      ],
+      [
+        "Dockerfile",
+        2871
+      ],
+      [
+        "Mako",
+        1339
+      ],
+      [
+        "Makefile",
+        1206
+      ],
+      [
+        "Shell",
+        150
+      ]
+    ]
+  },
+  "leetcode": {
+    "total": 199,
+    "easy": 70,
+    "medium": 88,
+    "hard": 41,
+    "ranking": 909825,
+    "recent": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "gfg": {
+    "score": "629",
+    "solved": "153",
+    "monthly": "102",
+    "streak": "89 / 1970",
+    "basic": "1",
+    "easy": "40",
+    "medium": "88",
+    "hard": "24"
+  }
+}
