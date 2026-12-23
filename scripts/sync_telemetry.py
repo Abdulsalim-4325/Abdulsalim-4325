@@ -298,15 +298,15 @@ def render_contribution_snake(gh: dict) -> str:
     dur = 11.0
     fill_dur = 7.4
 
-    # Quantized CSS classes for smooth snake filling
+    # Quantized CSS classes for smooth snake filling with glow
     buckets = 90
     css_rules = [
-        f".sq {{ opacity: 0.14; animation: snakeFill {dur:.1f}s ease-in-out infinite; }}",
+        f".sq {{ opacity: 0.10; animation: snakeFill {dur:.1f}s ease-in-out infinite; }}",
         "@keyframes snakeFill {",
-        "  0% { opacity: 0.14; transform: scale(0.82); }",
-        "  5% { opacity: 1; transform: scale(1.06); }",
-        "  12%, 82% { opacity: 1; transform: scale(1); }",
-        "  94%, 100% { opacity: 0.14; transform: scale(0.82); }",
+        "  0% { opacity: 0.10; transform: scale(0.80); filter: none; }",
+        "  4% { opacity: 1; transform: scale(1.12); filter: url(#snakeGlow); }",
+        "  10%, 78% { opacity: 1; transform: scale(1); filter: url(#snakeGlow); }",
+        "  92%, 100% { opacity: 0.10; transform: scale(0.80); filter: none; }",
         "}",
     ]
     for b in range(buckets):
@@ -341,8 +341,12 @@ def render_contribution_snake(gh: dict) -> str:
     <mask id="blend"><rect width="1200" height="245" fill="url(#fadeX)"/></mask>
     {BLEND_DEFS}
     <filter id="snakeGlow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="snakeGlowStrong" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <style>
       .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
@@ -361,9 +365,23 @@ def render_contribution_snake(gh: dict) -> str:
   <!-- Base subtle grid -->
   {chr(10).join("  " + r for r in rects)}
 
-  <!-- Glowing Snake Head gliding along serpentine path -->
+  <!-- Snake path -->
   <path id="snakePath" d="{motion_path}" fill="none"/>
-  <circle r="6" fill="#FF4D6D" filter="url(#snakeGlow)">
+
+  <!-- Glowing trail behind the snake head -->
+  <circle r="14" fill="#C41E3A" fill-opacity="0.18" filter="url(#snakeGlowStrong)">
+    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite" begin="1.0s">
+      <mpath href="#snakePath"/>
+    </animateMotion>
+  </circle>
+  <circle r="10" fill="#FF4D6D" fill-opacity="0.42" filter="url(#snakeGlow)">
+    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite" begin="0.5s">
+      <mpath href="#snakePath"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Snake head: bright glowing dot that lights up the squares as it glides -->
+  <circle r="7" fill="#FF4D6D" filter="url(#snakeGlowStrong)">
     <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite">
       <mpath href="#snakePath"/>
     </animateMotion>
