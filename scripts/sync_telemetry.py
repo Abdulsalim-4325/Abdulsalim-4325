@@ -586,7 +586,26 @@ def main() -> None:
     (CHARTS_DIR / "top-langs.svg").write_text(render_top_langs(gh), encoding="utf-8")
     (CHARTS_DIR / "leetcode-card.svg").write_text(render_leetcode(lc), encoding="utf-8")
     (CHARTS_DIR / "gfg-card.svg").write_text(render_gfg(gfg), encoding="utf-8")
-    print(f"Generated red-snake & blending telemetry charts in {CHARTS_DIR}")
+
+    # Companion JSON so the live streak readout on the portfolio stays data-backed.
+    telemetry = {
+        "as_of": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "github": {
+            "repos": gh.get("repos", 0),
+            "stars": gh.get("stars", 0),
+            "followers": gh.get("followers", 0),
+            "prs": gh.get("prs", 0),
+            "commits": gh.get("commits", 0),
+            "total_contribs": gh.get("total_contribs", 0),
+            "cur_streak": gh.get("cur_streak", 0),
+            "max_streak": gh.get("max_streak", 0),
+            "langs": gh.get("langs", []),
+        },
+        "leetcode": lc,
+        "gfg": gfg,
+    }
+    (CHARTS_DIR / "telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
+    print(f"Generated red-snake & blending telemetry charts + telemetry.json in {CHARTS_DIR}")
 
 
 if __name__ == "__main__":
