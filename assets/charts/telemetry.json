@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-27T12:41:04.199633Z",
+  "as_of": "2026-12-27T21:53:27.100787Z",
   "github": {
     "repos": 7,
     "stars": 0,
     "followers": 0,
     "prs": 6,
-    "commits": 327,
-    "total_contribs": 341,
-    "cur_streak": 5,
+    "commits": 329,
+    "total_contribs": 343,
+    "cur_streak": 6,
     "max_streak": 66,
     "langs": [
       [
@@ -49,14 +49,13 @@
     ]
   },
   "leetcode": {
-    "total": 202,
-    "easy": 71,
+    "total": 203,
+    "easy": 72,
     "medium": 90,
     "hard": 41,
     "ranking": 890034,
     "recent": [
       1,
-      1,
       2,
       1,
       1,
@@ -68,6 +67,7 @@
       1,
       1,
       2,
+      1,
       1,
       1,
       1,
@@ -78,12 +78,12 @@
     ]
   },
   "gfg": {
-    "score": "641",
-    "solved": "156",
-    "monthly": "114",
-    "streak": "92 / 1973",
+    "score": "643",
+    "solved": "157",
+    "monthly": "116",
+    "streak": "93 / 1974",
     "basic": "1",
-    "easy": "40",
+    "easy": "41",
     "medium": "91",
     "hard": "24"
   }
