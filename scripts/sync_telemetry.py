@@ -4,7 +4,7 @@ Fetch live telemetry from GitHub GraphQL/REST, LeetCode GraphQL, and GeeksforGee
 and render 5 blending Wine-Red & Obsidian Glassmorphic SVG charts in assets/charts/.
 
 Generates:
-- assets/charts/contribution-snake.svg  (1200x245 red-square GitHub grid with snake-fill transition)
+- assets/charts/contribution-snake.svg  (1200x245 red-square GitHub grid with articulated block-snake)
 - assets/charts/github-stats.svg        (580x250 GitHub metrics & streak)
 - assets/charts/top-langs.svg           (580x250 language distribution donut + bars)
 - assets/charts/leetcode-card.svg       (580x250 LeetCode solved & activity)
@@ -277,6 +277,7 @@ def render_contribution_snake(gh: dict) -> str:
         weeks = [{"contributionDays": [{"contributionCount": 0} for _ in range(7)]} for _ in range(53)]
     weeks = weeks[-53:]
     n_cols = len(weeks)
+    n_rows = 7
 
     cell = 16.5
     gap = 4.6
@@ -296,95 +297,142 @@ def render_contribution_snake(gh: dict) -> str:
             return 3
         return 4
 
-    # Serpentine block order: col 0 top->bottom, col 1 bottom->top, etc.
-    snake_cells = []
+    # Build uniform 7 x n_cols contribution matrix
+    grid = [[0 for _ in range(n_cols)] for _ in range(n_rows)]
     for w_idx, w in enumerate(weeks):
-        days = w["contributionDays"]
-        day_indices = list(range(len(days))) if w_idx % 2 == 0 else list(reversed(range(len(days))))
-        for d_idx in day_indices:
-            cnt = int(days[d_idx]["contributionCount"])
-            x = start_x + w_idx * step
-            y = start_y + d_idx * step
-            snake_cells.append((x, y, contrib_level(cnt)))
+        days = w.get("contributionDays", [])
+        for d_idx, d in enumerate(days[:n_rows]):
+            grid[d_idx][w_idx] = int(d.get("contributionCount", 0))
 
-    if not snake_cells:
-        snake_cells = [(start_x, start_y, 0)]
+    # Row-by-row serpentine order:
+    # Row 0: left -> right, Row 1: right -> left, ..., Row 6: left -> right
+    path_cells = []
+    for r in range(n_rows):
+        cols = range(n_cols) if r % 2 == 0 else range(n_cols - 1, -1, -1)
+        for c in cols:
+            x = start_x + c * step
+            y = start_y + r * step
+            cx = x + cell / 2.0
+            cy = y + cell / 2.0
+            path_cells.append((c, r, cx, cy, x, y, contrib_level(grid[r][c])))
 
-    n_cells = len(snake_cells)
-    pass_dur = 14.0      # seconds for the snake to traverse end-to-end once
-    pause_dur = 0.8      # brief hold when fully lit / fully dull
-    half_cycle = pass_dur + pause_dur
-    cycle_dur = half_cycle * 2.0
-    start_offset = 6.0   # starts mid-graph on load so snake & lit blocks show immediately
+    n_cells = len(path_cells)
+    dt = 0.055                      # seconds per grid block (~18.2 blocks/sec, ~2.9s per row)
+    step_exit = n_cells + 1         # 1 block off right edge of Row 6
+    step_reset = step_exit + 1      # invisible jump back to off-left of Row 0
+    total_steps = step_exit + 18    # leaves enough time for full tail to clear + brief beat
+    half_cycle = total_steps * dt   # one full end-to-end pass
+    cycle_dur = half_cycle * 2.0    # Pass 1 = light active blocks, Pass 2 = dim active blocks
+    start_offset = 4.5              # start slightly in so snake & lit trail appear immediately
 
-    dt = pass_dur / max(1, n_cells - 1)
-    step_pct = min((dt / cycle_dur) * 100.0, 4.0)
+    # Build exact linear waypoints for the snake string (only 17 keyframes for the whole graph)
+    entry_x = start_x - step + cell / 2.0
+    entry_y = start_y + cell / 2.0
+    exit_x = start_x + n_cols * step + cell / 2.0
+    exit_y = start_y + (n_rows - 1) * step + cell / 2.0
 
-    base_fills = {
+    waypoints: list[tuple[int, float, float, int]] = [(0, entry_x, entry_y, 0)]
+    for r in range(n_rows):
+        i_start = r * n_cols
+        i_end = r * n_cols + (n_cols - 1)
+        _, _, cx_s, cy_s, _, _, _ = path_cells[i_start]
+        waypoints.append((1 + i_start, cx_s, cy_s, 1))
+        if i_end != i_start:
+            _, _, cx_e, cy_e, _, _, _ = path_cells[i_end]
+            waypoints.append((1 + i_end, cx_e, cy_e, 1))
+    waypoints.append((step_exit, exit_x, exit_y, 0))
+    waypoints.append((step_reset, entry_x, entry_y, 0))
+    waypoints.append((total_steps, entry_x, entry_y, 0))
+
+    snake_kf_lines = []
+    for st, px, py, op in waypoints:
+        pct = (st / total_steps) * 100.0
+        snake_kf_lines.append(
+            f"      {pct:.3f}% {{ transform: translate({px:.2f}px, {py:.2f}px); opacity: {op}; }}"
+        )
+
+    ramp_pct = (2.5 / (total_steps * 2.0)) * 100.0
+
+    # Dull resting colors vs. vivid glowing colors (levels 1..4)
+    dull_fill = {
         0: "#12060A",
-        1: "#210810",
-        2: "#2B0914",
-        3: "#350B18",
-        4: "#400C1D",
+        1: "#300C16",
+        2: "#42101E",
+        3: "#561527",
+        4: "#6B1B31",
+    }
+    dull_stroke = {
+        0: "#240911",
+        1: "#4A1423",
+        2: "#5E192D",
+        3: "#752038",
+        4: "#8F2744",
+    }
+    lit_fill = {
+        1: "#B81838",
+        2: "#E0244A",
+        3: "#FF3B63",
+        4: "#FF5C80",
+    }
+    lit_stroke = {
+        1: "#FF6B85",
+        2: "#FF8FA3",
+        3: "#FFB3C1",
+        4: "#FFE5EC",
     }
 
-    # Dull resting state (before Pass 1 / after Pass 2) vs. glowing state (after Pass 1)
-    dull_styles = {
-        0: "fill: #12060A; stroke: #260A12; stroke-width: 0.7px; stroke-opacity: 0.35; opacity: 0.55; transform: scale(1); filter: none;",
-        1: "fill: #210810; stroke: #3A0E1A; stroke-width: 0.7px; stroke-opacity: 0.45; opacity: 0.45; transform: scale(1); filter: none;",
-        2: "fill: #2B0914; stroke: #4A1020; stroke-width: 0.7px; stroke-opacity: 0.50; opacity: 0.48; transform: scale(1); filter: none;",
-        3: "fill: #350B18; stroke: #5A1225; stroke-width: 0.7px; stroke-opacity: 0.55; opacity: 0.50; transform: scale(1); filter: none;",
-        4: "fill: #400C1D; stroke: #6E152C; stroke-width: 0.7px; stroke-opacity: 0.60; opacity: 0.52; transform: scale(1); filter: none;",
-    }
-    lit_styles = {
-        0: dull_styles[0],
-        1: "fill: #6E0F24; stroke: #C41E3A; stroke-width: 1.0px; stroke-opacity: 0.75; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px #8B0D24);",
-        2: "fill: #A6122D; stroke: #FF4D6D; stroke-width: 1.0px; stroke-opacity: 0.85; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 4px #C41E3A);",
-        3: "fill: #D92043; stroke: #FF8FA3; stroke-width: 1.1px; stroke-opacity: 0.92; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px #FF4D6D);",
-        4: "fill: #FF4D6D; stroke: #FFE0E6; stroke-width: 1.2px; stroke-opacity: 0.98; opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 8px #FF4D6D);",
-    }
+    base_rects = []
+    glow_rects = []
+    crisp_lit_rects = []
 
-    def snake_pass_stops(base_pct: float, settle_css: str) -> list[str]:
-        return [
-            f"  {base_pct + step_pct * 0.4:.2f}% {{ fill: #FFF5F7; stroke: #FFFFFF; stroke-width: 1.2px; stroke-opacity: 1; opacity: 1; transform: scale(1.14); filter: drop-shadow(0 0 6px #FF8FA3); }}",
-            f"  {base_pct + step_pct * 1.6:.2f}% {{ fill: #FFB3C1; stroke: #FFE0E6; stroke-width: 1.0px; stroke-opacity: 1; opacity: 1; transform: scale(1.10); filter: drop-shadow(0 0 5px #FF4D6D); }}",
-            f"  {base_pct + step_pct * 3.0:.2f}% {{ fill: #FF4D6D; stroke: #FF8FA3; stroke-width: 0.9px; stroke-opacity: 0.95; opacity: 0.98; transform: scale(1.06); filter: drop-shadow(0 0 4px #FF4D6D); }}",
-            f"  {base_pct + step_pct * 4.4:.2f}% {{ fill: #E01E42; stroke: #FF6B85; stroke-width: 0.8px; stroke-opacity: 0.88; opacity: 0.95; transform: scale(1.03); filter: none; }}",
-            f"  {base_pct + step_pct * 5.8:.2f}% {{ fill: #B81434; stroke: #E01E42; stroke-width: 0.7px; stroke-opacity: 0.75; opacity: 0.90; transform: scale(1.00); filter: none; }}",
-            f"  {base_pct + step_pct * 7.2:.2f}% {{ fill: #850D24; stroke: #B81434; stroke-width: 0.7px; stroke-opacity: 0.65; opacity: 0.82; transform: scale(0.96); filter: none; }}",
-            f"  {base_pct + step_pct * 8.6:.2f}% {{ fill: #540818; stroke: #850D24; stroke-width: 0.6px; stroke-opacity: 0.55; opacity: 0.70; transform: scale(0.93); filter: none; }}",
-            f"  {base_pct + step_pct * 10.0:.2f}% {{ {settle_css} }}",
-        ]
-
-    css_rules = []
-    for lv in range(5):
-        dull_css = dull_styles[lv]
-        lit_css = lit_styles[lv]
-        pass1 = "\n".join(snake_pass_stops(0.0, lit_css))
-        pass2 = "\n".join(snake_pass_stops(50.0, dull_css))
-        css_rules.append(
-            f".lv{lv} {{ animation: snk{lv} {cycle_dur:.1f}s linear infinite both; }}\n"
-            f"@keyframes snk{lv} {{\n"
-            f"  0.00% {{ {dull_css} }}\n"
-            f"{pass1}\n"
-            f"  49.94% {{ {lit_css} }}\n"
-            f"  50.00% {{ {lit_css} }}\n"
-            f"{pass2}\n"
-            f"  99.94%, 100.00% {{ {dull_css} }}\n"
-            f"}}"
-        )
-
-    rects = []
-    for i, (x, y, lv) in enumerate(snake_cells):
-        cx, cy = x + cell / 2.0, y + cell / 2.0
-        delay = (i * dt) - start_offset
-        rects.append(
+    for i, (_, _, _, _, x, y, lv) in enumerate(path_cells):
+        base_op = "0.78" if lv == 0 else "0.52"
+        base_rects.append(
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
-            f'fill="{base_fills[lv]}" class="lv{lv}" '
-            f'style="transform-origin:{cx:.1f}px {cy:.1f}px;animation-delay:{delay:.3f}s"/>'
+            f'fill="{dull_fill[lv]}" fill-opacity="{base_op}" '
+            f'stroke="{dull_stroke[lv]}" stroke-opacity="0.45" stroke-width="0.7"/>'
+        )
+        if lv > 0:
+            t_hit = (1 + i) * dt
+            # Always negative delay in (-cycle_dur, 0] for instant, lockstep phase on load
+            delay = ((t_hit - start_offset) % cycle_dur) - cycle_dur
+            glow_rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+                f'fill="{lit_fill[lv]}" class="lit" style="animation-delay:{delay:.3f}s"/>'
+            )
+            crisp_lit_rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+                f'fill="{lit_fill[lv]}" stroke="{lit_stroke[lv]}" stroke-width="1.0" '
+                f'class="lit" style="animation-delay:{delay:.3f}s"/>'
+            )
+
+    # Articulated 10-block snake string (bright white-pink head tapering to ruby tail)
+    snake_segments = [
+        (16.8, 4.4, "#FFFFFF", "#FF8FA3", 1.2),
+        (16.2, 4.2, "#FFE5EC", "#FF6B85", 1.0),
+        (15.6, 4.0, "#FFB3C1", "#FF4D6D", 0.9),
+        (15.0, 3.8, "#FF859D", "#E01E42", 0.8),
+        (14.4, 3.6, "#FF5C7C", "#C41E3A", 0.7),
+        (13.6, 3.4, "#E62E52", "#A6122D", 0.6),
+        (12.8, 3.2, "#C41E3A", "#8B0D24", 0.5),
+        (12.0, 3.0, "#9E122C", "#6E0B1E", 0.4),
+        (11.0, 2.8, "#7A0D22", "#4A0815", 0.3),
+        (9.8, 2.6, "#540818", "#30050E", 0.2),
+    ]
+    seg_gap_sec = 0.82 * dt
+    snake_rects = []
+    # Render tail first so head sits cleanly on top at sharp turns
+    for k in range(len(snake_segments) - 1, -1, -1):
+        sz, rx, fill_c, stroke_c, sw = snake_segments[k]
+        half_sz = sz / 2.0
+        delay_k = ((k * seg_gap_sec - start_offset) % half_cycle) - half_cycle
+        snake_rects.append(
+            f'<rect x="{-half_sz:.2f}" y="{-half_sz:.2f}" width="{sz:.2f}" height="{sz:.2f}" rx="{rx:.1f}" '
+            f'fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw:.1f}" '
+            f'class="snk" style="animation-delay:{delay_k:.3f}s"/>'
         )
 
-    legend_colors = ["#16090D", "#4A0815", "#8B0D24", "#C41E3A", "#FF4D6D"]
+    legend_colors = ["#12060A", "#6B1B31", "#B81838", "#E0244A", "#FF5C80"]
     legend_rects = "".join(
         f'<rect x="{1045 + i * 18}" y="212" width="13" height="13" rx="3" fill="{c}"/>'
         for i, c in enumerate(legend_colors)
@@ -396,9 +444,34 @@ def render_contribution_snake(gh: dict) -> str:
       <stop offset="0%" stop-color="#000"/><stop offset="5%" stop-color="#fff"/><stop offset="95%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
     </linearGradient>
     <mask id="blend"><rect width="1200" height="245" fill="url(#fadeX)"/></mask>
+    <clipPath id="gridClip"><rect x="24" y="48" width="1152" height="162" rx="10"/></clipPath>
     {BLEND_DEFS}
+    <filter id="cellGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <filter id="snakeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <style>
-      {chr(10).join("      " + r for r in css_rules)}
+      .lit {{
+        opacity: 0;
+        animation: toggleGlow {cycle_dur:.3f}s linear infinite;
+      }}
+      @keyframes toggleGlow {{
+        0.000% {{ opacity: 0; }}
+        {ramp_pct:.3f}% {{ opacity: 1; }}
+        50.000% {{ opacity: 1; }}
+        {50.0 + ramp_pct:.3f}% {{ opacity: 0; }}
+        100.000% {{ opacity: 0; }}
+      }}
+      .snk {{
+        opacity: 0;
+        animation: snakeGlide {half_cycle:.3f}s linear infinite;
+      }}
+      @keyframes snakeGlide {{
+{chr(10).join(snake_kf_lines)}
+      }}
     </style>
   </defs>
 
@@ -410,8 +483,25 @@ def render_contribution_snake(gh: dict) -> str:
   <text x="44" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">{gh.get("total_contribs", 0)} CONTRIBUTIONS IN THE LAST YEAR</text>
   <text x="1156" y="38" text-anchor="end" class="mono" font-size="11" fill="#D4C9CE">STREAK: {gh.get("cur_streak", 0)}d</text>
 
-  <!-- Articulated block-snake grid (Pass 1 lights active blocks, Pass 2 dims them) -->
-  {chr(10).join("  " + r for r in rects)}
+  <!-- Layer 1: Static dull base grid -->
+  <g>
+    {chr(10).join("    " + r for r in base_rects)}
+  </g>
+
+  <!-- Layer 2: Soft neon aura for glowing contribution blocks -->
+  <g filter="url(#cellGlow)" opacity="0.72">
+    {chr(10).join("    " + r for r in glow_rects)}
+  </g>
+
+  <!-- Layer 3: Crisp glowing contribution blocks (Pass 1 lights up, Pass 2 dims) -->
+  <g>
+    {chr(10).join("    " + r for r in crisp_lit_rects)}
+  </g>
+
+  <!-- Layer 4: Articulated 10-block snake string gliding end-to-end -->
+  <g clip-path="url(#gridClip)" filter="url(#snakeGlow)">
+    {chr(10).join("    " + r for r in snake_rects)}
+  </g>
 
   <text x="1004" y="222" class="mono" font-size="10" fill="#9E8F95">Less</text>
   {legend_rects}
