@@ -185,7 +185,7 @@ Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions
 
 <!-- RED-SQUARE SNAKE-FILLING CONTRIBUTION GRAPH -->
 <a href="https://github.com/Abdulsalim-4325">
-  <img src="./assets/charts/contribution-snake.svg?v=2" width="100%" alt="GitHub Contribution Red Snake Graph"/>
+  <img src="./assets/charts/contribution-snake-vertical.svg" width="100%" alt="GitHub Contribution Red Snake Graph"/>
 </a>
 
 <br/><br/>

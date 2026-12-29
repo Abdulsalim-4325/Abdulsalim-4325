@@ -4,7 +4,7 @@ Fetch live telemetry from GitHub GraphQL/REST, LeetCode GraphQL, and GeeksforGee
 and render 5 blending Wine-Red & Obsidian Glassmorphic SVG charts in assets/charts/.
 
 Generates:
-- assets/charts/contribution-snake.svg  (1200x245 red-square GitHub grid with vertical articulated block-snake)
+- assets/charts/contribution-snake-vertical.svg  (1200x245 red-square GitHub grid with vertical articulated block-snake)
 - assets/charts/github-stats.svg        (580x250 GitHub metrics & streak)
 - assets/charts/top-langs.svg           (580x250 language distribution donut + bars)
 - assets/charts/leetcode-card.svg       (580x250 LeetCode solved & activity)
@@ -709,7 +709,7 @@ def main() -> None:
 
     try:
         gh = get_github_data()
-        (CHARTS_DIR / "contribution-snake.svg").write_text(
+        (CHARTS_DIR / "contribution-snake-vertical.svg").write_text(
             render_contribution_snake(gh), encoding="utf-8"
         )
         (CHARTS_DIR / "github-stats.svg").write_text(
