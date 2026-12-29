@@ -27,12 +27,12 @@ jobs:
       - name: Generate Wine-Red Glassmorphic Telemetry Charts
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_PAT }}
-          GITHUB_USERNAME: AbdulSalim-4325
+          GITHUB_USERNAME: Abdulsalim-4325
           LEETCODE_USERNAME: Abdul_salim_4325
           GFG_USERNAME: abdulsalin8z9
         run: python3 scripts/sync_telemetry.py
 
-     - name: Commit updated telemetry charts
+      - name: Commit updated telemetry charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
