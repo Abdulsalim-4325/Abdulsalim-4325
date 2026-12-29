@@ -12,16 +12,16 @@
 
 <br/>
 
-<a href="https://github.com/AbdulSalim-4325">
-  <img src="https://img.shields.io/badge/GITHUB-AbdulSalim--4325-09090D?style=for-the-badge&logo=github&logoColor=FF4D6D&labelColor=2A0710" alt="GitHub"/>
+<a href="https://github.com/Abdulsalim-4325">
+  <img src="https://img.shields.io/badge/GITHUB-Abdulsalim--4325-09090D?style=for-the-badge&logo=github&logoColor=FF4D6D&labelColor=2A0710" alt="GitHub"/>
 </a>
-<a href="www.linkedin.com/in/abdul-salim-engineer">
+<a href="https://www.linkedin.com/in/abdul-salim-engineer">
   <img src="https://img.shields.io/badge/LINKEDIN-CONNECT-09090D?style=for-the-badge&logo=linkedin&logoColor=FF4D6D&labelColor=2A0710" alt="LinkedIn"/>
 </a>
-<a href="mailto:Abdulsalim432005@gmail.com">
+<a href="mailto:abdulsalim.dev@gmail.com">
   <img src="https://img.shields.io/badge/EMAIL-DIRECT-09090D?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=2A0710" alt="Email"/>
 </a>
-<a href="https://leetcode.com/u/Abdul_salim_4325">
+<a href="https://leetcode.com/u/Abdul_salim_4325/">
   <img src="https://img.shields.io/badge/LEETCODE-Abdul__salim__4325-09090D?style=for-the-badge&logo=leetcode&logoColor=FF4D6D&labelColor=2A0710" alt="LeetCode"/>
 </a>
 <a href="https://www.geeksforgeeks.org/profile/abdulsalim4325">
@@ -42,7 +42,7 @@
 
 <br/>
 
-> Computer Science Engineering student focused on **backend engineering, distributed systems, and security-conscious software architecture** — building systems that remain deterministic, observable, and privacy-preserving when things go wrong.
+> Third-year Computer Science & Engineering student (Cybersecurity, IoT & Blockchain) focused on **backend engineering, distributed systems, and security-conscious software architecture** — building systems that remain deterministic, observable, and privacy-preserving when things go wrong.
 
 ---
 
@@ -62,7 +62,7 @@
 
 <!-- FEATURED 1: PERSONAL PORTFOLIO WEBSITE -->
 <div align="center">
-  <a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL">
+  <a href="https://github.com/Abdulsalim-4325/Abs_portfolio">
     <img src="./assets/projects/portfolio-screenshot.png" width="100%" alt="Abdul Salim Personal Portfolio Website"/>
   </a>
 
@@ -70,17 +70,14 @@
 
 Dedicated engineering portfolio showcasing projects, distributed systems architecture, and security research.
 
-<a href="REPLACE_WITH_YOUR_PORTFOLIO_REPOSITORY_URL">SOURCE CODE ↗</a>
-&nbsp; · &nbsp;
-<a href="REPLACE_WITH_YOUR_LIVE_PORTFOLIO_URL">LIVE WEBSITE ↗</a>
+<a href="https://github.com/Abdulsalim-4325/Abs_portfolio">SOURCE CODE ↗</a>
 </div>
 
 <br/><br/>
 
-<!-- FEATURED 2: ABS CODE E-COMMERCE PLATFORM (UI PREVIEW SLOT) -->
-<!-- Replace ./assets/projects/ecommerce.svg with your storefront/admin UI screenshot when ready -->
+<!-- FEATURED 2: ABS CODE E-COMMERCE PLATFORM -->
 <div align="center">
-  <a href="REPLACE_WITH_ECOMMERCE_REPOSITORY_URL">
+  <a href="https://github.com/Abdulsalim-4325/ABSCODE_ECOMMERCE">
     <img src="./assets/projects/ecommerce.svg" width="100%" alt="ABS CODE Global E-Commerce Platform"/>
   </a>
 
@@ -88,9 +85,7 @@ Dedicated engineering portfolio showcasing projects, distributed systems archite
 
 Multi-category e-commerce platform featuring an interactive Three.js 3D showroom, multi-currency localization, multi-method 2FA, 14-module admin console, and a FastAPI + PostgreSQL + Redis + Celery backend.
 
-<a href="REPLACE_WITH_ECOMMERCE_REPOSITORY_URL">SOURCE CODE ↗</a>
-&nbsp; · &nbsp;
-<a href="REPLACE_WITH_ECOMMERCE_LIVE_URL">LIVE PREVIEW ↗</a>
+<a href="https://github.com/Abdulsalim-4325/ABSCODE_ECOMMERCE">SOURCE CODE ↗</a>
 </div>
 
 <br/><br/>
@@ -100,86 +95,82 @@ Multi-category e-commerce platform featuring an interactive Three.js 3D showroom
 <tr>
 <td width="50%" valign="top">
 
-<!-- Replace ./assets/projects/threat-intel.svg with your updated Threat Intelligence Dashboard screenshot -->
-<a href="REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL">
-  <img src="./assets/projects/THREAT_ENGINE_Image.png" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
+<a href="https://github.com/Abdulsalim-4325/automated-threat-intelligence">
+  <img src="./site/THREAT_ENGINE_Image.png" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
 </a>
 
 ### Threat Intelligence Aggregator & STIX 2.1 Engine
 
 Aggregates multi-source threat feeds, deduplicates indicators, and normalizes records into **STIX 2.1** format using Python, FastAPI, Async SQLAlchemy, PostgreSQL, Alembic, and Docker Compose.
 
-<a href="REPLACE_WITH_THREAT_INTEL_REPOSITORY_URL">VIEW PROJECT ↗</a>
+<a href="https://github.com/Abdulsalim-4325/automated-threat-intelligence">ENGINE REPO ↗</a>
+&nbsp; · &nbsp;
+<a href="https://github.com/Abdulsalim-4325/threat-intel-dashboard">DASHBOARD ↗</a>
+&nbsp; · &nbsp;
+<a href="https://threat-intel-api-u5pa.onrender.com">LIVE API ↗</a>
 
 </td>
 <td width="50%" valign="top">
 
-<!-- Replace ./assets/projects/valar.svg with your updated V.A.L.A.R. Dashboard screenshot -->
-<a href="https://github.com/AbdulSalim-4325/VALAR">
-  <img src="./assets/projects/VALAAR_Image.png" width="100%" alt="V.A.L.A.R. Autonomous Agent Core"/>
+<a href="https://github.com/Abdulsalim-4325/valaar">
+  <img src="./site/VALAAR_Image.png" width="100%" alt="V.A.L.A.A.R. Autonomous Agent Core"/>
 </a>
 
-### V.A.L.A.R. Autonomous Agent Core
+### V.A.L.A.A.R. Autonomous Agent Core
 
-Personal AI command center and autonomous agent core integrating **AWS Bedrock** runtime, **Model Context Protocol (MCP)**, and a FastAPI backend *(Amazon Developer Hackathon)*.
+Personal AI command center and autonomous agent core integrating **AWS Bedrock** runtime, **Model Context Protocol (MCP)**, and a FastAPI/TypeScript backend *(Amazon Developer Hackathon)*.
 
-<a href="https://github.com/AbdulSalim-4325/VALAR">SOURCE CODE ↗</a>
+<a href="https://github.com/Abdulsalim-4325/valaar">SOURCE CODE ↗</a>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<a href="REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL">
-  <img src="./assets/projects/fhir-deid.svg" width="100%" alt="Asynchronous FHIR De-Identification"/>
-</a>
+<img src="./assets/projects/fhir-deid.svg" width="100%" alt="Asynchronous FHIR De-Identification"/>
 
 ### Asynchronous FHIR De-Identification
 
 Privacy-aware healthcare data pipeline executing off-chain **Microsoft Presidio** PII redaction and empirical latency evaluation across distributed HL7 FHIR frameworks.
 
-<a href="REPLACE_WITH_FHIR_REDACTION_REPOSITORY_URL">VIEW PROJECT ↗</a>
+*Repository coming soon*
 
 </td>
 <td width="50%" valign="top">
 
-<a href="REPLACE_WITH_FEATURE_FLAG_REPOSITORY_URL">
-  <img src="./assets/projects/feature-flags.svg" width="100%" alt="Distributed Feature Flag Evaluation API"/>
-</a>
+<img src="./assets/projects/feature-flags.svg" width="100%" alt="Distributed Feature Flag Evaluation API"/>
 
 ### Distributed Feature Flag Evaluation API
 
 High-performance distributed feature flag evaluation platform designed for low-latency configuration rollouts and dynamic rule management.
 
-<a href="REPLACE_WITH_FEATURE_FLAG_REPOSITORY_URL">VIEW PROJECT ↗</a>
+*Repository coming soon*
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">
-  <img src="./assets/projects/Webhook_dispatcher_image.jpg" width="100%" alt="Resilient Webhook Engine"/>
+<a href="https://github.com/Abdulsalim-4325/webhook-dispatcher">
+  <img src="./site/Webhook_dispatcher_image.jpg" width="100%" alt="Resilient Webhook Engine"/>
 </a>
 
 ### Resilient Webhook Engine
 
 Fault-tolerant event dispatch engine incorporating **idempotency keys**, **HMAC-SHA256** signature verification, **SSRF protection**, and exponential backoff retries.
 
-<a href="REPLACE_WITH_WEBHOOK_REPOSITORY_URL">VIEW PROJECT ↗</a>
+<a href="https://github.com/Abdulsalim-4325/webhook-dispatcher">SOURCE CODE ↗</a>
 
 </td>
 <td width="50%" valign="top">
 
-<a href="REPLACE_WITH_B2B_ANALYTICS_REPOSITORY_URL">
-  <img src="./assets/projects/b2b-analytics.svg" width="100%" alt="B2B Feedback Analytics API"/>
-</a>
+<img src="./assets/projects/b2b-analytics.svg" width="100%" alt="B2B Feedback Analytics API"/>
 
 ### B2B Feedback Analytics API
 
 Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions, Redis caching, and Celery background workers.
 
-<a href="REPLACE_WITH_B2B_ANALYTICS_REPOSITORY_URL">VIEW PROJECT ↗</a>
+*Repository coming soon*
 
 </td>
 </tr>
@@ -193,7 +184,7 @@ Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions
 <div align="center">
 
 <!-- RED-SQUARE SNAKE-FILLING CONTRIBUTION GRAPH -->
-<a href="https://github.com/AbdulSalim-4325">
+<a href="https://github.com/Abdulsalim-4325">
   <img src="./assets/charts/contribution-snake.svg" width="100%" alt="GitHub Contribution Red Snake Graph"/>
 </a>
 
@@ -202,12 +193,12 @@ Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions
 <table>
 <tr>
 <td width="50%" align="center">
-  <a href="https://github.com/AbdulSalim-4325">
+  <a href="https://github.com/Abdulsalim-4325">
     <img src="./assets/charts/github-stats.svg" width="100%" alt="GitHub Statistics"/>
   </a>
 </td>
 <td width="50%" align="center">
-  <a href="https://github.com/AbdulSalim-4325">
+  <a href="https://github.com/Abdulsalim-4325">
     <img src="./assets/charts/top-langs.svg" width="100%" alt="Most Used Programming Languages"/>
   </a>
 </td>
@@ -236,24 +227,16 @@ Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions
 <div align="center">
 
 <!-- PAPER 1 -->
-<a href="REPLACE_WITH_SCALABLE_FHIR_PAPER_URL">
-  <img src="./assets/projects/research-scalable-fhir.svg" width="100%" alt="Scalable FHIR-Compliant Blockchain Framework for Healthcare Databases"/>
-</a>
+<img src="./assets/projects/research-scalable-fhir.svg" width="100%" alt="Scalable FHIR-Compliant Blockchain Framework for Healthcare Databases"/>
 
-<a href="REPLACE_WITH_SCALABLE_FHIR_PAPER_URL">READ PAPER ↗</a>
-&nbsp; · &nbsp;
-<a href="REPLACE_WITH_SCALABLE_FHIR_REPO_URL">RESEARCH REPOSITORY ↗</a>
+*IEEE Manuscript — Final verification ahead of submission*
 
 <br/><br/>
 
 <!-- PAPER 2 -->
-<a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL">
-  <img src="./assets/projects/research-fhir.svg" width="100%" alt="Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks"/>
-</a>
+<img src="./assets/projects/research-fhir.svg" width="100%" alt="Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks"/>
 
-<a href="REPLACE_WITH_YOUR_RESEARCH_PAPER_URL">READ PAPER ↗</a>
-&nbsp; · &nbsp;
-<a href="REPLACE_WITH_YOUR_RESEARCH_REPOSITORY_URL">RESEARCH REPOSITORY ↗</a>
+*Research Track — In preparation*
 
 </div>
 
@@ -261,11 +244,11 @@ Multi-tenant analytics backend featuring FastAPI, asynchronous database sessions
 
 <div align="center">
 
-<a href="REPLACE_WITH_YOUR_LINKEDIN_URL">
+<a href="https://www.linkedin.com/in/abdul-salim-engineer">
   <img src="https://img.shields.io/badge/CONNECT_ON_LINKEDIN-8B0D24?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=09090D" alt="Connect on LinkedIn"/>
 </a>
 &nbsp;
-<a href="mailto:REPLACE_WITH_YOUR_EMAIL">
+<a href="mailto:abdulsalim432005@gmail.com">
   <img src="https://img.shields.io/badge/GET_IN_TOUCH-4A0815?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=09090D" alt="Get in touch"/>
 </a>
 
