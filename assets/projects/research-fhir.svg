@@ -20,6 +20,6 @@
     <rect x="14" y="10" width="1172" height="170" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
   </g>
   <text x="44" y="50" class="mono" font-size="11" font-weight="700" fill="#FF6B85" letter-spacing="1.5">PAPER 02</text>
-  <text x="44" y="92" class="sans" font-size="25" font-weight="800" fill="#FFFFFF">Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks</text>
+  <text x="44" y="92" class="sans" font-size="23.5" font-weight="800" fill="#FFFFFF">Empirical Latency Evaluation of Off-Chain PII Redaction in Distributed FHIR Frameworks</text>
   <text x="44" y="130" class="sans" font-size="14.5" fill="#D2C7CB">Evaluating Microsoft Presidio redaction latency, throughput, and privacy guarantees across distributed FHIR healthcare pipelines.</text>
 </svg>
