@@ -5,7 +5,7 @@
 <div align="center">
 
 <!-- TOP BANNER ABOVE HERO -->
-<img src="./assets/top-banner.svg" width="100%" alt="Abdul Salim Engineering Portfolio Banner"/>
+<img src="./assets/top-banner-se.svg" width="100%" alt="Abdul Salim Engineering Portfolio Banner"/>
 
 <!-- LEFT-TO-MIDDLE FINE WHITE-PIXEL PORTRAIT + CALLIGRAPHY NAME & CHANGING ROLES -->
 <img src="./assets/hero-portrait.svg" width="100%" alt="Abdul Salim — Portrait and Roles"/>

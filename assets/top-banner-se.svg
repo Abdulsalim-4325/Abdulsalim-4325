@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="Abdul Salim - Engineering Portfolio Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="SOFTWARE ENGINEER - Engineering Portfolio Banner">
   <defs>
     <!-- Feathered Horizontal & Vertical Fade Mask so banner blends into environment -->
     <linearGradient id="fadeX" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -47,6 +47,6 @@
     <path d="M80,24 Q600,4 1120,24 L1120,108 Q600,134 80,108 Z" fill="url(#glassVeil)"/>
   </g>
 
-  <text x="600" y="76" text-anchor="middle" class="sans" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="6">ABDUL SALIM</text>
+  <text x="600" y="76" text-anchor="middle" class="sans" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="6">SOFTWARE ENGINEER</text>
   <text x="600" y="106" text-anchor="middle" class="mono" font-size="12" fill="#F2D7DD" letter-spacing="3.2">BACKEND ENGINEERING  ·  DISTRIBUTED SYSTEMS  ·  SECURITY</text>
 </svg>
