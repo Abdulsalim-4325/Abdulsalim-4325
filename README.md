@@ -78,7 +78,7 @@ Dedicated engineering portfolio showcasing projects, distributed systems archite
 <!-- FEATURED 2: ABS CODE E-COMMERCE PLATFORM -->
 <div align="center">
   <a href="https://github.com/Abdulsalim-4325/ABSCODE_ECOMMERCE">
-    <img src="./assets/projects/ecommerce.svg" width="100%" alt="ABS CODE Global E-Commerce Platform"/>
+    <img src="./site/Screenshot%202026-12-18%20192423.png " width="100%" alt="ABS CODE Global E-Commerce Platform"/>
   </a>
 
 ### ABS CODE Global E-Commerce Platform
@@ -96,7 +96,7 @@ Multi-category e-commerce platform featuring an interactive Three.js 3D showroom
 <td width="50%" valign="top">
 
 <a href="https://github.com/Abdulsalim-4325/automated-threat-intelligence">
-  <img src="./site/THREAT_ENGINE_Image.png" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
+  <img src="./site/Automated%20Threat%20intelligence%20Engine.png" width="100%" alt="Automated Threat Intelligence Aggregator & STIX 2.1 Engine"/>
 </a>
 
 ### Threat Intelligence Aggregator & STIX 2.1 Engine
@@ -113,7 +113,7 @@ Aggregates multi-source threat feeds, deduplicates indicators, and normalizes re
 <td width="50%" valign="top">
 
 <a href="https://github.com/Abdulsalim-4325/valaar">
-  <img src="./site/VALAAR_Image.png" width="100%" alt="V.A.L.A.A.R. Autonomous Agent Core"/>
+  <img src="./site/Screenshot%202026-12-30%20044001.png" width="100%" alt="V.A.L.A.A.R. Autonomous Agent Core"/>
 </a>
 
 ### V.A.L.A.A.R. Autonomous Agent Core
@@ -127,7 +127,7 @@ Personal AI command center and autonomous agent core integrating **AWS Bedrock**
 <tr>
 <td width="50%" valign="top">
 
-<img src="./assets/projects/fhir-deid.svg" width="100%" alt="Asynchronous FHIR De-Identification"/>
+<img src="./site/PII%20Redacttion%20Pipeline.webp" width="100%" alt="Asynchronous FHIR De-Identification"/>
 
 ### Asynchronous FHIR De-Identification
 
@@ -138,7 +138,7 @@ Privacy-aware healthcare data pipeline executing off-chain **Microsoft Presidio*
 </td>
 <td width="50%" valign="top">
 
-<img src="./assets/projects/feature-flags.svg" width="100%" alt="Distributed Feature Flag Evaluation API"/>
+<img src="./site/Feature%20Flag%20Audit%20Engine.png" width="100%" alt="Distributed Feature Flag Evaluation API"/>
 
 ### Distributed Feature Flag Evaluation API
 
@@ -152,7 +152,7 @@ High-performance distributed feature flag evaluation platform designed for low-l
 <td width="50%" valign="top">
 
 <a href="https://github.com/Abdulsalim-4325/webhook-dispatcher">
-  <img src="./site/Webhook_dispatcher_image.jpg" width="100%" alt="Resilient Webhook Engine"/>
+  <img src="./site/Resilient%20Webhook%20Engine%20%282%29.png" width="100%" alt="Resilient Webhook Engine"/>
 </a>
 
 ### Resilient Webhook Engine
@@ -164,7 +164,7 @@ Fault-tolerant event dispatch engine incorporating **idempotency keys**, **HMAC-
 </td>
 <td width="50%" valign="top">
 
-<img src="./assets/projects/b2b-analytics.svg" width="100%" alt="B2B Feedback Analytics API"/>
+<img src="./site/B2B%20Feedback%20API.png" width="100%" alt="B2B Feedback Analytics API"/>
 
 ### B2B Feedback Analytics API
 
