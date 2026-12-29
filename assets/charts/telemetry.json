@@ -1,26 +1,58 @@
 {
-  "as_of": "2026-12-29T14:47:51.920761Z",
+  "as_of": "2026-12-29T14:53:24.736740Z",
   "github": {
-    "repos": 10,
+    "repos": 11,
     "stars": 0,
     "followers": 0,
-    "prs": 0,
-    "commits": 0,
-    "total_contribs": 0,
-    "cur_streak": 0,
-    "max_streak": 0,
+    "prs": 30,
+    "commits": 668,
+    "total_contribs": 710,
+    "cur_streak": 8,
+    "max_streak": 66,
     "langs": [
       [
         "Java",
-        60
-      ],
-      [
-        "Python",
-        30
+        802626
       ],
       [
         "TypeScript",
-        10
+        549665
+      ],
+      [
+        "Python",
+        284466
+      ],
+      [
+        "JavaScript",
+        239723
+      ],
+      [
+        "HTML",
+        191584
+      ],
+      [
+        "CSS",
+        109903
+      ],
+      [
+        "Dockerfile",
+        2871
+      ],
+      [
+        "PLpgSQL",
+        1465
+      ],
+      [
+        "Mako",
+        1339
+      ],
+      [
+        "Makefile",
+        1206
+      ],
+      [
+        "Shell",
+        150
       ]
     ]
   },
