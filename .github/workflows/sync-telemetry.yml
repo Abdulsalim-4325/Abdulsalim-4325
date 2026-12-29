@@ -26,7 +26,7 @@ jobs:
 
       - name: Generate Wine-Red Glassmorphic Telemetry Charts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT }}
           GITHUB_USERNAME: AbdulSalim-4325
           LEETCODE_USERNAME: Abdul_salim_4325
           GFG_USERNAME: abdulsalin8z9
