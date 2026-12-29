@@ -285,19 +285,19 @@ def render_contribution_snake(gh: dict) -> str:
     start_x = (1200.0 - grid_w) / 2.0
     start_y = 58.0
 
-    def red_color(c: int) -> str:
+    def contrib_level(c: int) -> int:
         if c <= 0:
-            return "#16090D"
+            return 0
         if c <= 2:
-            return "#4A0815"
+            return 1
         if c <= 5:
-            return "#8B0D24"
+            return 2
         if c <= 9:
-            return "#C41E3A"
-        return "#FF4D6D"
+            return 3
+        return 4
 
+    # Serpentine block order: col 0 top->bottom, col 1 bottom->top, etc.
     snake_cells = []
-    snake_pts = []
     for w_idx, w in enumerate(weeks):
         days = w["contributionDays"]
         day_indices = list(range(len(days))) if w_idx % 2 == 0 else list(reversed(range(len(days))))
@@ -305,40 +305,84 @@ def render_contribution_snake(gh: dict) -> str:
             cnt = int(days[d_idx]["contributionCount"])
             x = start_x + w_idx * step
             y = start_y + d_idx * step
-            snake_cells.append((x, y, red_color(cnt), cnt))
-            snake_pts.append((x + cell / 2.0, y + cell / 2.0))
+            snake_cells.append((x, y, contrib_level(cnt)))
 
-    total = max(1, len(snake_cells))
-    dur = 11.0
-    fill_dur = 7.4
+    if not snake_cells:
+        snake_cells = [(start_x, start_y, 0)]
 
-    buckets = 90
-    css_rules = [
-        f".sq {{ opacity: 0.10; animation: snakeFill {dur:.1f}s ease-in-out infinite; }}",
-        "@keyframes snakeFill {",
-        "  0% { opacity: 0.10; transform: scale(0.80); filter: none; }",
-        "  4% { opacity: 1; transform: scale(1.12); filter: url(#snakeGlow); }",
-        "  10%, 78% { opacity: 1; transform: scale(1); filter: url(#snakeGlow); }",
-        "  92%, 100% { opacity: 0.10; transform: scale(0.80); filter: none; }",
-        "}",
-    ]
-    for b in range(buckets):
-        delay = (b / (buckets - 1)) * fill_dur
-        css_rules.append(f".sb{b} {{ animation-delay: {delay:.2f}s; }}")
+    n_cells = len(snake_cells)
+    pass_dur = 14.0      # seconds for the snake to traverse end-to-end once
+    pause_dur = 0.8      # brief hold when fully lit / fully dull
+    half_cycle = pass_dur + pause_dur
+    cycle_dur = half_cycle * 2.0
+    start_offset = 6.0   # starts mid-graph on load so snake & lit blocks show immediately
 
-    rects = []
-    for i, (x, y, col, _) in enumerate(snake_cells):
-        b = min(buckets - 1, int((i / total) * buckets))
-        cx, cy = x + cell / 2.0, y + cell / 2.0
-        rects.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
-            f'fill="{col}" stroke="#2B0913" stroke-opacity="0.4" stroke-width="0.7" '
-            f'style="transform-origin:{cx:.1f}px {cy:.1f}px" class="sq sb{b}"/>'
+    dt = pass_dur / max(1, n_cells - 1)
+    step_pct = min((dt / cycle_dur) * 100.0, 4.0)
+
+    base_fills = {
+        0: "#12060A",
+        1: "#210810",
+        2: "#2B0914",
+        3: "#350B18",
+        4: "#400C1D",
+    }
+
+    # Dull resting state (before Pass 1 / after Pass 2) vs. glowing state (after Pass 1)
+    dull_styles = {
+        0: "fill: #12060A; stroke: #260A12; stroke-width: 0.7px; stroke-opacity: 0.35; opacity: 0.55; transform: scale(1); filter: none;",
+        1: "fill: #210810; stroke: #3A0E1A; stroke-width: 0.7px; stroke-opacity: 0.45; opacity: 0.45; transform: scale(1); filter: none;",
+        2: "fill: #2B0914; stroke: #4A1020; stroke-width: 0.7px; stroke-opacity: 0.50; opacity: 0.48; transform: scale(1); filter: none;",
+        3: "fill: #350B18; stroke: #5A1225; stroke-width: 0.7px; stroke-opacity: 0.55; opacity: 0.50; transform: scale(1); filter: none;",
+        4: "fill: #400C1D; stroke: #6E152C; stroke-width: 0.7px; stroke-opacity: 0.60; opacity: 0.52; transform: scale(1); filter: none;",
+    }
+    lit_styles = {
+        0: dull_styles[0],
+        1: "fill: #6E0F24; stroke: #C41E3A; stroke-width: 1.0px; stroke-opacity: 0.75; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px #8B0D24);",
+        2: "fill: #A6122D; stroke: #FF4D6D; stroke-width: 1.0px; stroke-opacity: 0.85; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 4px #C41E3A);",
+        3: "fill: #D92043; stroke: #FF8FA3; stroke-width: 1.1px; stroke-opacity: 0.92; opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px #FF4D6D);",
+        4: "fill: #FF4D6D; stroke: #FFE0E6; stroke-width: 1.2px; stroke-opacity: 0.98; opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 8px #FF4D6D);",
+    }
+
+    def snake_pass_stops(base_pct: float, settle_css: str) -> list[str]:
+        return [
+            f"  {base_pct + step_pct * 0.4:.2f}% {{ fill: #FFF5F7; stroke: #FFFFFF; stroke-width: 1.2px; stroke-opacity: 1; opacity: 1; transform: scale(1.14); filter: drop-shadow(0 0 6px #FF8FA3); }}",
+            f"  {base_pct + step_pct * 1.6:.2f}% {{ fill: #FFB3C1; stroke: #FFE0E6; stroke-width: 1.0px; stroke-opacity: 1; opacity: 1; transform: scale(1.10); filter: drop-shadow(0 0 5px #FF4D6D); }}",
+            f"  {base_pct + step_pct * 3.0:.2f}% {{ fill: #FF4D6D; stroke: #FF8FA3; stroke-width: 0.9px; stroke-opacity: 0.95; opacity: 0.98; transform: scale(1.06); filter: drop-shadow(0 0 4px #FF4D6D); }}",
+            f"  {base_pct + step_pct * 4.4:.2f}% {{ fill: #E01E42; stroke: #FF6B85; stroke-width: 0.8px; stroke-opacity: 0.88; opacity: 0.95; transform: scale(1.03); filter: none; }}",
+            f"  {base_pct + step_pct * 5.8:.2f}% {{ fill: #B81434; stroke: #E01E42; stroke-width: 0.7px; stroke-opacity: 0.75; opacity: 0.90; transform: scale(1.00); filter: none; }}",
+            f"  {base_pct + step_pct * 7.2:.2f}% {{ fill: #850D24; stroke: #B81434; stroke-width: 0.7px; stroke-opacity: 0.65; opacity: 0.82; transform: scale(0.96); filter: none; }}",
+            f"  {base_pct + step_pct * 8.6:.2f}% {{ fill: #540818; stroke: #850D24; stroke-width: 0.6px; stroke-opacity: 0.55; opacity: 0.70; transform: scale(0.93); filter: none; }}",
+            f"  {base_pct + step_pct * 10.0:.2f}% {{ {settle_css} }}",
+        ]
+
+    css_rules = []
+    for lv in range(5):
+        dull_css = dull_styles[lv]
+        lit_css = lit_styles[lv]
+        pass1 = "\n".join(snake_pass_stops(0.0, lit_css))
+        pass2 = "\n".join(snake_pass_stops(50.0, dull_css))
+        css_rules.append(
+            f".lv{lv} {{ animation: snk{lv} {cycle_dur:.1f}s linear infinite both; }}\n"
+            f"@keyframes snk{lv} {{\n"
+            f"  0.00% {{ {dull_css} }}\n"
+            f"{pass1}\n"
+            f"  49.94% {{ {lit_css} }}\n"
+            f"  50.00% {{ {lit_css} }}\n"
+            f"{pass2}\n"
+            f"  99.94%, 100.00% {{ {dull_css} }}\n"
+            f"}}"
         )
 
-    motion_path = f"M {snake_pts[0][0]:.1f},{snake_pts[0][1]:.1f} " + " ".join(
-        f"L {px:.1f},{py:.1f}" for px, py in snake_pts[1:]
-    )
+    rects = []
+    for i, (x, y, lv) in enumerate(snake_cells):
+        cx, cy = x + cell / 2.0, y + cell / 2.0
+        delay = (i * dt) - start_offset
+        rects.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+            f'fill="{base_fills[lv]}" class="lv{lv}" '
+            f'style="transform-origin:{cx:.1f}px {cy:.1f}px;animation-delay:{delay:.3f}s"/>'
+        )
 
     legend_colors = ["#16090D", "#4A0815", "#8B0D24", "#C41E3A", "#FF4D6D"]
     legend_rects = "".join(
@@ -353,16 +397,7 @@ def render_contribution_snake(gh: dict) -> str:
     </linearGradient>
     <mask id="blend"><rect width="1200" height="245" fill="url(#fadeX)"/></mask>
     {BLEND_DEFS}
-    <filter id="snakeGlow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="snakeGlowStrong" x="-200%" y="-200%" width="500%" height="500%">
-      <feGaussianBlur stdDeviation="9" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <style>
-      .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
       {chr(10).join("      " + r for r in css_rules)}
     </style>
   </defs>
@@ -372,38 +407,11 @@ def render_contribution_snake(gh: dict) -> str:
     <rect x="18" y="8" width="1164" height="229" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
   </g>
 
-  <text x="44" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">{gh["total_contribs"]} CONTRIBUTIONS IN THE LAST YEAR</text>
-  <text x="1156" y="38" text-anchor="end" class="mono" font-size="11" fill="#D4C9CE">STREAK: {gh["cur_streak"]}d</text>
+  <text x="44" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">{gh.get("total_contribs", 0)} CONTRIBUTIONS IN THE LAST YEAR</text>
+  <text x="1156" y="38" text-anchor="end" class="mono" font-size="11" fill="#D4C9CE">STREAK: {gh.get("cur_streak", 0)}d</text>
 
-  <!-- Base subtle grid -->
+  <!-- Articulated block-snake grid (Pass 1 lights active blocks, Pass 2 dims them) -->
   {chr(10).join("  " + r for r in rects)}
-
-  <!-- Snake path -->
-  <path id="snakePath" d="{motion_path}" fill="none"/>
-
-  <!-- Glowing trail behind the snake head -->
-  <circle r="14" fill="#C41E3A" fill-opacity="0.18" filter="url(#snakeGlowStrong)">
-    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite" begin="1.0s">
-      <mpath href="#snakePath"/>
-    </animateMotion>
-  </circle>
-  <circle r="10" fill="#FF4D6D" fill-opacity="0.42" filter="url(#snakeGlow)">
-    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite" begin="0.5s">
-      <mpath href="#snakePath"/>
-    </animateMotion>
-  </circle>
-
-  <!-- Snake head: bright glowing dot that lights up the squares as it glides -->
-  <circle r="7" fill="#FF4D6D" filter="url(#snakeGlowStrong)">
-    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite">
-      <mpath href="#snakePath"/>
-    </animateMotion>
-  </circle>
-  <circle r="3" fill="#FFFFFF">
-    <animateMotion dur="{fill_dur:.1f}s" repeatCount="indefinite">
-      <mpath href="#snakePath"/>
-    </animateMotion>
-  </circle>
 
   <text x="1004" y="222" class="mono" font-size="10" fill="#9E8F95">Less</text>
   {legend_rects}
