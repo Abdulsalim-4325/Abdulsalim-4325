@@ -15,16 +15,16 @@
 <a href="https://github.com/AbdulSalim-4325">
   <img src="https://img.shields.io/badge/GITHUB-AbdulSalim--4325-09090D?style=for-the-badge&logo=github&logoColor=FF4D6D&labelColor=2A0710" alt="GitHub"/>
 </a>
-<a href="REPLACE_WITH_YOUR_LINKEDIN_URL">
+<a href="www.linkedin.com/in/abdul-salim-engineer">
   <img src="https://img.shields.io/badge/LINKEDIN-CONNECT-09090D?style=for-the-badge&logo=linkedin&logoColor=FF4D6D&labelColor=2A0710" alt="LinkedIn"/>
 </a>
-<a href="mailto:REPLACE_WITH_YOUR_EMAIL">
+<a href="mailto:Abdulsalim432005@gmail.com">
   <img src="https://img.shields.io/badge/EMAIL-DIRECT-09090D?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=2A0710" alt="Email"/>
 </a>
-<a href="https://leetcode.com/u/Abdul_salim_4325/">
+<a href="https://leetcode.com/u/Abdul_salim_4325">
   <img src="https://img.shields.io/badge/LEETCODE-Abdul__salim__4325-09090D?style=for-the-badge&logo=leetcode&logoColor=FF4D6D&labelColor=2A0710" alt="LeetCode"/>
 </a>
-<a href="https://www.geeksforgeeks.org/profile/abdulsalin8z9">
+<a href="https://www.geeksforgeeks.org/profile/abdulsalim4325">
   <img src="https://img.shields.io/badge/GEEKSFORGEEKS-abdulsalin8z9-09090D?style=for-the-badge&logo=geeksforgeeks&logoColor=FF4D6D&labelColor=2A0710" alt="GeeksforGeeks"/>
 </a>
 
