@@ -388,4 +388,395 @@ def render_contribution_snake(gh: dict) -> str:
     crisp_lit_rects = []
 
     for i, (_, _, _, _, x, y, lv) in enumerate(path_cells):
-        base_op = "0.78" if lv ==
+        base_op = "0.78" if lv == 0 else "0.52"
+        base_rects.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+            f'fill="{dull_fill[lv]}" fill-opacity="{base_op}" '
+            f'stroke="{dull_stroke[lv]}" stroke-opacity="0.45" stroke-width="0.7"/>'
+        )
+        if lv > 0:
+            t_hit = (1 + i) * dt
+            delay = ((t_hit - start_offset) % cycle_dur) - cycle_dur
+            glow_rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+                f'fill="{lit_fill[lv]}" class="lit" style="animation-delay:{delay:.3f}s"/>'
+            )
+            crisp_lit_rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" '
+                f'fill="{lit_fill[lv]}" stroke="{lit_stroke[lv]}" stroke-width="1.0" '
+                f'class="lit" style="animation-delay:{delay:.3f}s"/>'
+            )
+
+    # Articulated 7-block vertical snake string (fits 7-day column height cleanly)
+    snake_segments = [
+        (16.6, 4.4, "#FFFFFF", "#FF8FA3", 1.2),
+        (15.8, 4.1, "#FFE5EC", "#FF6B85", 1.0),
+        (15.0, 3.8, "#FFB3C1", "#FF4D6D", 0.9),
+        (14.0, 3.5, "#FF708D", "#E01E42", 0.8),
+        (12.8, 3.2, "#E0244A", "#A6122D", 0.6),
+        (11.4, 2.9, "#A6122D", "#7A0C22", 0.4),
+        (9.8, 2.6, "#6E0B1E", "#4A0815", 0.2),
+    ]
+    seg_gap_sec = 0.85 * dt
+    snake_rects = []
+    for k in range(len(snake_segments) - 1, -1, -1):
+        sz, rx, fill_c, stroke_c, sw = snake_segments[k]
+        half_sz = sz / 2.0
+        delay_k = ((k * seg_gap_sec - start_offset) % half_cycle) - half_cycle
+        snake_rects.append(
+            f'<rect x="{-half_sz:.2f}" y="{-half_sz:.2f}" width="{sz:.2f}" height="{sz:.2f}" rx="{rx:.1f}" '
+            f'fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw:.1f}" '
+            f'class="snk" style="animation-delay:{delay_k:.3f}s"/>'
+        )
+
+    legend_colors = ["#12060A", "#6B1B31", "#B81838", "#E0244A", "#FF5C80"]
+    legend_rects = "".join(
+        f'<rect x="{1045 + i * 18}" y="212" width="13" height="13" rx="3" fill="{c}"/>'
+        for i, c in enumerate(legend_colors)
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 245" width="1200" height="245" role="img" aria-label="GitHub Contributions Red Snake Graph">
+  <defs>
+    <linearGradient id="fadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000"/><stop offset="5%" stop-color="#fff"/><stop offset="95%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <mask id="blend"><rect width="1200" height="245" fill="url(#fadeX)"/></mask>
+    <clipPath id="gridClip"><rect x="{start_x - 6:.1f}" y="{start_y - 6:.1f}" width="{grid_w + 12:.1f}" height="{grid_h + 12:.1f}" rx="8"/></clipPath>
+    {BLEND_DEFS}
+    <filter id="cellGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <filter id="snakeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .lit {{
+        opacity: 0;
+        animation: toggleGlow {cycle_dur:.3f}s linear infinite;
+      }}
+      @keyframes toggleGlow {{
+        0.000% {{ opacity: 0; }}
+        {ramp_pct:.3f}% {{ opacity: 1; }}
+        50.000% {{ opacity: 1; }}
+        {50.0 + ramp_pct:.3f}% {{ opacity: 0; }}
+        100.000% {{ opacity: 0; }}
+      }}
+      .snk {{
+        opacity: 0;
+        animation: snakeGlide {half_cycle:.3f}s linear infinite;
+      }}
+      @keyframes snakeGlide {{
+{chr(10).join(snake_kf_lines)}
+      }}
+    </style>
+  </defs>
+
+  <g mask="url(#blend)">
+    <rect width="1200" height="245" fill="url(#wineAura)"/>
+    <rect x="18" y="8" width="1164" height="229" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+  </g>
+
+  <text x="44" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">{gh.get("total_contribs", 0)} CONTRIBUTIONS IN THE LAST YEAR</text>
+  <text x="1156" y="38" text-anchor="end" class="mono" font-size="11" fill="#D4C9CE">STREAK: {gh.get("cur_streak", 0)}d</text>
+
+  <!-- Layer 1: Static dull base grid -->
+  <g>
+    {chr(10).join("    " + r for r in base_rects)}
+  </g>
+
+  <!-- Layer 2: Soft neon aura for glowing contribution blocks -->
+  <g filter="url(#cellGlow)" opacity="0.72">
+    {chr(10).join("    " + r for r in glow_rects)}
+  </g>
+
+  <!-- Layer 3: Crisp glowing contribution blocks (Pass 1 lights up, Pass 2 dims) -->
+  <g>
+    {chr(10).join("    " + r for r in crisp_lit_rects)}
+  </g>
+
+  <!-- Layer 4: Articulated 7-block vertical snake gliding column-by-column -->
+  <g clip-path="url(#gridClip)" filter="url(#snakeGlow)">
+    {chr(10).join("    " + r for r in snake_rects)}
+  </g>
+
+  <text x="1004" y="222" class="mono" font-size="10" fill="#9E8F95">Less</text>
+  {legend_rects}
+  <text x="1142" y="222" class="mono" font-size="10" fill="#9E8F95">More</text>
+</svg>
+"""
+
+
+def render_github_stats(gh: dict) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-label="GitHub Metrics">
+  <defs>{BLEND_DEFS}</defs>
+  <rect width="580" height="250" fill="url(#wineAura)"/>
+  <rect x="8" y="8" width="564" height="234" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+
+  <text x="28" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">GITHUB</text>
+  <text x="552" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#B89DA4">@{GITHUB_USER}</text>
+  <line x1="28" y1="50" x2="552" y2="50" stroke="#C41E3A" stroke-opacity="0.25"/>
+
+  <g transform="translate(28, 68)">
+    <rect width="164" height="72" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.38"/>
+    <text x="16" y="35" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">{gh["total_contribs"]}</text>
+    <text x="16" y="55" class="mono" font-size="10" fill="#FF8FA3">CONTRIBUTIONS</text>
+
+    <rect x="180" width="164" height="72" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.38"/>
+    <text x="196" y="35" class="sans" font-size="27" font-weight="800" fill="#FF4D6D">{gh["cur_streak"]}d</text>
+    <text x="196" y="55" class="mono" font-size="10" fill="#D4C9CE">STREAK</text>
+
+    <rect x="360" width="164" height="72" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.38"/>
+    <text x="376" y="35" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">{gh["repos"]}</text>
+    <text x="376" y="55" class="mono" font-size="10" fill="#D4C9CE">REPOSITORIES</text>
+  </g>
+
+  <g transform="translate(28, 152)">
+    <rect width="164" height="68" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.28"/>
+    <text x="16" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">{gh["commits"]}</text>
+    <text x="16" y="53" class="mono" font-size="10" fill="#B89DA4">COMMITS</text>
+
+    <rect x="180" width="164" height="68" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.28"/>
+    <text x="196" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">{gh["max_streak"]}d</text>
+    <text x="196" y="53" class="mono" font-size="10" fill="#B89DA4">BEST STREAK</text>
+
+    <rect x="360" width="164" height="68" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.28"/>
+    <text x="376" y="34" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">{gh["prs"]}</text>
+    <text x="376" y="53" class="mono" font-size="10" fill="#B89DA4">PULL REQUESTS</text>
+  </g>
+</svg>
+"""
+
+
+def render_top_langs(gh: dict) -> str:
+    langs = gh.get("langs", [])[:6] or [("Java", 60), ("Python", 30), ("TypeScript", 10)]
+    total = sum(v for _, v in langs) or 1
+    palette = ["#FF4D6D", "#D11D3B", "#A6122D", "#7A0C22", "#540818", "#36050F"]
+
+    cx, cy, r = 112.0, 146.0, 56.0
+    circ = 2 * math.pi * r
+    offset = 0.0
+    donut_arcs = []
+    bars = []
+    for idx, (name, val) in enumerate(langs):
+        pct = (val / total) * 100
+        seg = (val / total) * circ
+        col = palette[idx % len(palette)]
+        donut_arcs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="18" '
+            f'stroke-dasharray="{seg:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})"/>'
+        )
+        offset += seg
+
+        by = 70 + idx * 28
+        bw = max(12, int((pct / 100.0) * 195))
+        bars.append(
+            f'<text x="220" y="{by + 11}" class="mono" font-size="11" fill="#F2EAED">{name}</text>'
+            f'<rect x="318" y="{by + 2}" width="195" height="9" rx="4.5" fill="#240710"/>'
+            f'<rect x="318" y="{by + 2}" width="{bw}" height="9" rx="4.5" fill="{col}"/>'
+            f'<text x="552" y="{by + 11}" text-anchor="end" class="mono" font-size="10.5" fill="#FF8FA3">{pct:.1f}%</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-label="Top Languages">
+  <defs>{BLEND_DEFS}</defs>
+  <rect width="580" height="250" fill="url(#wineAura)"/>
+  <rect x="8" y="8" width="564" height="234" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+
+  <text x="28" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">LANGUAGES</text>
+  <line x1="28" y1="50" x2="552" y2="50" stroke="#C41E3A" stroke-opacity="0.25"/>
+
+  {"".join(donut_arcs)}
+  {"".join(bars)}
+</svg>
+"""
+
+
+def render_leetcode(lc: dict) -> str:
+    total = max(int(lc.get("total", 0)), 1)
+    easy_n = int(lc.get("easy", 0))
+    med_n = int(lc.get("medium", 0))
+    hard_n = int(lc.get("hard", 0))
+
+    ew = max(10, int((easy_n / total) * 230))
+    mw = max(10, int((med_n / total) * 230))
+    hw = max(10, int((hard_n / total) * 230))
+
+    recent = lc.get("recent") or [1, 2, 1, 3, 2, 4, 2, 1]
+    rmax = max(recent + [1])
+    spark_bars = []
+    for i, val in enumerate(recent[-18:]):
+        bh = max(4, int((val / rmax) * 28))
+        bx = 28 + i * 16
+        by = 226 - bh
+        spark_bars.append(
+            f'<rect x="{bx}" y="{by}" width="10" height="{bh}" rx="3" fill="#C41E3A" fill-opacity="0.82"/>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-label="LeetCode Statistics">
+  <defs>{BLEND_DEFS}</defs>
+  <rect width="580" height="250" fill="url(#wineAura)"/>
+  <rect x="8" y="8" width="564" height="234" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+
+  <text x="28" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">LEETCODE</text>
+  <text x="552" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#B89DA4">@{LEETCODE_USER} · #{lc.get("ranking", "—")}</text>
+  <line x1="28" y1="50" x2="552" y2="50" stroke="#C41E3A" stroke-opacity="0.25"/>
+
+  <rect x="28" y="70" width="146" height="106" rx="14" fill="#0E0508" fill-opacity="0.72" stroke="#FF4D6D" stroke-opacity="0.42"/>
+  <text x="101" y="124" text-anchor="middle" class="sans" font-size="38" font-weight="800" fill="#FFFFFF">{lc.get("total", 0)}</text>
+  <text x="101" y="150" text-anchor="middle" class="mono" font-size="10.5" fill="#FF8FA3">SOLVED</text>
+
+  <g transform="translate(198, 76)">
+    <text x="0" y="14" class="mono" font-size="11" fill="#F2EAED">EASY</text>
+    <rect x="74" y="4" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="4" width="{min(230, ew)}" height="11" rx="5.5" fill="#8B0D24"/>
+    <text x="354" y="14" text-anchor="end" class="mono" font-size="11" fill="#FF8FA3">{easy_n}</text>
+
+    <text x="0" y="52" class="mono" font-size="11" fill="#F2EAED">MEDIUM</text>
+    <rect x="74" y="42" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="42" width="{min(230, mw)}" height="11" rx="5.5" fill="#D11D3B"/>
+    <text x="354" y="52" text-anchor="end" class="mono" font-size="11" fill="#FF8FA3">{med_n}</text>
+
+    <text x="0" y="90" class="mono" font-size="11" fill="#F2EAED">HARD</text>
+    <rect x="74" y="80" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="80" width="{min(230, hw)}" height="11" rx="5.5" fill="#FF4D6D"/>
+    <text x="354" y="90" text-anchor="end" class="mono" font-size="11" fill="#FFFFFF">{hard_n}</text>
+  </g>
+
+  {"".join(spark_bars)}
+</svg>
+"""
+
+
+def render_gfg(gfg: dict) -> str:
+    solved_s = str(gfg.get("solved", "0"))
+    easy_s = str(gfg.get("easy", "0"))
+    med_s = str(gfg.get("medium", "0"))
+    hard_s = str(gfg.get("hard", "0"))
+
+    solved_num = max(1, int(solved_s) if solved_s.isdigit() else 1)
+    easy_n = int(easy_s) if easy_s.isdigit() else 0
+    med_n = int(med_s) if med_s.isdigit() else 0
+    hard_n = int(hard_s) if hard_s.isdigit() else 0
+
+    ew = max(10, int((easy_n / solved_num) * 230))
+    mw = max(10, int((med_n / solved_num) * 230))
+    hw = max(10, int((hard_n / solved_num) * 230))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-label="GeeksforGeeks Statistics">
+  <defs>{BLEND_DEFS}</defs>
+  <rect width="580" height="250" fill="url(#wineAura)"/>
+  <rect x="8" y="8" width="564" height="234" rx="18" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
+
+  <text x="28" y="38" class="mono" font-size="12" font-weight="700" fill="#FF6B85" letter-spacing="1.6">GEEKSFORGEEKS</text>
+  <text x="552" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#B89DA4">@{GFG_USER} · {gfg.get("streak", "—")}</text>
+  <line x1="28" y1="50" x2="552" y2="50" stroke="#C41E3A" stroke-opacity="0.25"/>
+
+  <rect x="28" y="70" width="146" height="68" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#FF4D6D" stroke-opacity="0.42"/>
+  <text x="101" y="106" text-anchor="middle" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">{gfg.get("score", "0")}</text>
+  <text x="101" y="125" text-anchor="middle" class="mono" font-size="9.5" fill="#FF8FA3">SCORE</text>
+
+  <rect x="28" y="148" width="146" height="68" rx="12" fill="#0E0508" fill-opacity="0.72" stroke="#C41E3A" stroke-opacity="0.42"/>
+  <text x="101" y="184" text-anchor="middle" class="sans" font-size="27" font-weight="800" fill="#FF4D6D">{solved_s}</text>
+  <text x="101" y="203" text-anchor="middle" class="mono" font-size="9.5" fill="#D4C9CE">SOLVED</text>
+
+  <g transform="translate(198, 80)">
+    <text x="0" y="14" class="mono" font-size="11" fill="#F2EAED">EASY</text>
+    <rect x="74" y="4" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="4" width="{min(230, ew)}" height="11" rx="5.5" fill="#8B0D24"/>
+    <text x="354" y="14" text-anchor="end" class="mono" font-size="11" fill="#FF8FA3">{easy_n}</text>
+
+    <text x="0" y="54" class="mono" font-size="11" fill="#F2EAED">MEDIUM</text>
+    <rect x="74" y="44" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="44" width="{min(230, mw)}" height="11" rx="5.5" fill="#D11D3B"/>
+    <text x="354" y="54" text-anchor="end" class="mono" font-size="11" fill="#FF8FA3">{med_n}</text>
+
+    <text x="0" y="94" class="mono" font-size="11" fill="#F2EAED">HARD</text>
+    <rect x="74" y="84" width="230" height="11" rx="5.5" fill="#240710"/>
+    <rect x="74" y="84" width="{min(230, hw)}" height="11" rx="5.5" fill="#FF4D6D"/>
+    <text x="354" y="94" text-anchor="end" class="mono" font-size="11" fill="#FFFFFF">{hard_n}</text>
+  </g>
+</svg>
+"""
+
+
+def main() -> None:
+    telemetry_path = CHARTS_DIR / "telemetry.json"
+    prev = (
+        json.loads(telemetry_path.read_text(encoding="utf-8"))
+        if telemetry_path.exists()
+        else {}
+    )
+
+    try:
+        gh = get_github_data()
+        (CHARTS_DIR / "contribution-snake.svg").write_text(
+            render_contribution_snake(gh), encoding="utf-8"
+        )
+        (CHARTS_DIR / "github-stats.svg").write_text(
+            render_github_stats(gh), encoding="utf-8"
+        )
+        (CHARTS_DIR / "top-langs.svg").write_text(
+            render_top_langs(gh), encoding="utf-8"
+        )
+        print(f"GitHub OK: {gh['total_contribs']} contribs, {gh['repos']} repos")
+        gh_out = {
+            "repos": gh.get("repos", 0),
+            "stars": gh.get("stars", 0),
+            "followers": gh.get("followers", 0),
+            "prs": gh.get("prs", 0),
+            "commits": gh.get("commits", 0),
+            "total_contribs": gh.get("total_contribs", 0),
+            "cur_streak": gh.get("cur_streak", 0),
+            "max_streak": gh.get("max_streak", 0),
+            "langs": gh.get("langs", []),
+        }
+    except Exception as exc:
+        print(f"GitHub fetch failed, keeping previous charts ({exc})")
+        gh_out = prev.get("github", {})
+
+    try:
+        lc = get_leetcode_data()
+        (CHARTS_DIR / "leetcode-card.svg").write_text(
+            render_leetcode(lc), encoding="utf-8"
+        )
+        print(f"LeetCode OK: {lc['total']} solved")
+    except Exception as exc:
+        print(f"LeetCode fetch failed, keeping previous chart ({exc})")
+        lc = prev.get("leetcode", {})
+
+    try:
+        gfg = get_gfg_data()
+        if str(gfg.get("solved", "0")) == "0" and str(
+            prev.get("gfg", {}).get("solved", "0")
+        ) != "0":
+            raise ValueError("GFG returned 0 solved; keeping previous chart")
+        (CHARTS_DIR / "gfg-card.svg").write_text(render_gfg(gfg), encoding="utf-8")
+        print(f"GFG OK: {gfg['solved']} solved")
+    except Exception as exc:
+        print(f"GFG fetch failed, keeping previous chart ({exc})")
+        gfg = prev.get("gfg", {})
+        if not gfg or str(gfg.get("solved", "0")) == "0":
+            gfg = {
+                "score": "647",
+                "solved": "159",
+                "monthly": "0",
+                "streak": "95d",
+                "basic": "0",
+                "easy": "0",
+                "medium": "0",
+                "hard": "0",
+            }
+            (CHARTS_DIR / "gfg-card.svg").write_text(render_gfg(gfg), encoding="utf-8")
+
+    telemetry = {
+        "as_of": datetime.now(UTC).isoformat(),
+        "github": gh_out,
+        "leetcode": lc,
+        "gfg": gfg,
+    }
+    telemetry_path.write_text(json.dumps(telemetry, indent=2), encoding="utf-8")
+    print(f"Done. Telemetry written to {telemetry_path}")
+
+
+if __name__ == "__main__":
+    main()
