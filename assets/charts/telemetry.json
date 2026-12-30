@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-30T13:18:09.509861+00:00",
+  "as_of": "2026-12-30T23:49:21.436929+00:00",
   "github": {
     "repos": 11,
     "stars": 0,
     "followers": 0,
     "prs": 30,
-    "commits": 687,
-    "total_contribs": 729,
-    "cur_streak": 9,
+    "commits": 705,
+    "total_contribs": 747,
+    "cur_streak": 10,
     "max_streak": 66,
     "langs": [
       [
         "Java",
-        802626
+        807204
       ],
       [
         "TypeScript",
@@ -57,14 +57,13 @@
     ]
   },
   "leetcode": {
-    "total": 205,
-    "easy": 72,
+    "total": 206,
+    "easy": 73,
     "medium": 91,
     "hard": 42,
     "ranking": 875104,
     "recent": [
       1,
-      1,
       2,
       1,
       1,
@@ -73,6 +72,7 @@
       1,
       1,
       2,
+      1,
       1,
       1,
       1,
