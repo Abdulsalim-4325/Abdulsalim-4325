@@ -1,5 +1,9 @@
 name: Sync Glassmorphic Telemetry
 
+concurrency:
+  group: sync-glassmorphic-telemetry
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: "0 */6 * * *"
@@ -39,6 +43,6 @@ jobs:
           git add assets/charts/
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): refresh wine-red glassmorphic charts"
-            git pull --rebase --autostash origin main
-            git push
+            git pull --rebase -X theirs --autostash origin main
+            git push origin main
           fi
